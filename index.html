@@ -421,7 +421,7 @@ input:focus,textarea:focus{border-color:var(--seen); outline:none; box-shadow:0 
 <section class="step" id="s1" data-act="seen">
   <div class="wrap">
     <div class="step-head"><div class="num">1</div><h2>Fill your Me-Map</h2><p>The more real details you give, the more the site is truly you. Fill what you can; everything is optional. Any gaps get filled with star-student sample content, clearly marked so you can swap in your real details later. Leave it all blank and Claude will ask you these questions in one message instead.</p></div>
-    <div class="panel print-only"><p>Write your answers in your phone's notes app:</p><ol class="how"><li>Full name, and what the site should call you</li><li>Degree, department, year and college</li><li>In one line, what you build or love doing</li><li>Three words your friends would use for you</li><li>What you're looking for next</li><li>Skills (mark your strongest with *)</li><li>Projects: name, what it does, tools, link</li><li>Internships, roles and clubs</li><li>Achievements and certifications (real ones only)</li><li>Beyond code: hobbies and interests</li><li>Email, LinkedIn and GitHub links</li><li>Do you have a photo? Name it photo.jpg</li></ol></div>
+    <div class="panel print-only"><p>Write your answers in your phone's notes app:</p><ol class="how"><li>Full name, and what the site should call you</li><li>Degree, department, year and college</li><li>In one line, what you build or love doing</li><li>Three words your friends would use for you</li><li>What you're looking for next</li><li>Skills (mark your strongest with *)</li><li>Projects: name, what it does, tools, link</li><li>Internships, roles and clubs</li><li>Achievements and certifications (real ones only)</li><li>Beyond code: hobbies and interests</li><li>Email, LinkedIn and GitHub links</li></ol></div>
     <div class="panel no-print">
       <p class="quick"><b>Short on time?</b> Type your name, tap a few chips, and move on. The blue chips fill the boxes for you, and you can still edit any box by hand.</p>
       <div class="form" id="meForm">
@@ -440,8 +440,7 @@ input:focus,textarea:focus{border-color:var(--seen); outline:none; box-shadow:0 
         <label class="f">Email<input type="email" data-me="email" placeholder="priya@example.com"></label>
         <label class="f">LinkedIn URL<input type="url" data-me="linkedin" placeholder="linkedin.com/in/priya-raman"></label>
         <label class="f">GitHub URL<input type="url" data-me="github" placeholder="github.com/priya-raman"></label>
-        <label class="f">Your planned site address<small>Usually your-repo-name.vercel.app</small><input type="text" data-me="url" placeholder="priya-raman.vercel.app"></label>
-        <label class="check full" style="margin-top:4px"><input type="checkbox" data-me="photo"> I'll upload a photo of myself named <code>photo.jpg</code></label>
+        <label class="f">Your planned site address<small>Leave empty to use your-name-portfolio.vercel.app</small><input type="text" data-me="url" placeholder="priya-raman-portfolio.vercel.app"></label>
       </div>
       <p class="privacy"><span aria-hidden="true">🔒</span><span>Everything you type stays in this browser. Nothing is sent anywhere until you paste the prompt into Claude yourself.</span></p>
       <div class="btn-row"><a class="btn blue" href="#s2">Next: spin your DNA</a><button class="btn ghost" type="button" id="clearMe">Clear my answers</button></div>
@@ -499,7 +498,6 @@ input:focus,textarea:focus{border-color:var(--seen); outline:none; box-shadow:0 
     <div class="cols" style="margin-top:16px">
       <div class="card"><h3>Out of messages?</h3><p class="small">The same prompt works in ChatGPT, Gemini and Google AI Studio. Paste it there and carry on.</p></div>
       <div class="card"><h3>Got code but no file?</h3><p class="small">Reply: <i>"Give me the complete index.html as a downloadable file."</i> On a laptop you can also paste the code into Notepad and save it as <code>index.html</code>.</p></div>
-      <div class="card"><h3>Got a photo?</h3><p class="small">Name it exactly <code>photo.jpg</code>. You'll upload it next to <code>index.html</code> in step 5.</p></div>
     </div>
   </div>
 </section>
@@ -521,9 +519,9 @@ input:focus,textarea:focus{border-color:var(--seen); outline:none; box-shadow:0 
         <h3>A. Upload to GitHub</h3>
         <ol class="how">
           <li>Download your file from Claude. Check it is named exactly <code>index.html</code>, not <code>index (1).html</code>. Rename it if needed.</li>
-          <li>On <a href="https://github.com/new" target="_blank" rel="noopener">github.com/new</a>, name the repository after yourself, like <code>priya-raman</code>. Lowercase and hyphens only: this becomes your web address.</li>
+          <li>On <a href="https://github.com/new" target="_blank" rel="noopener">github.com/new</a>, name the repository <b>your name with hyphens, then -portfolio</b>. Yours: <code class="repoName">priya-raman-portfolio</code>. Lowercase, hyphens, no spaces: it becomes your web address.</li>
           <li>Keep it <b>Public</b>. Tick <b>Add a README file</b>. Click <b>Create repository</b>.</li>
-          <li>Click <b>Add file</b>, then <b>Upload files</b>. Drag in <code>index.html</code> (and <code>photo.jpg</code> if you have one).</li>
+          <li>Click <b>Add file</b>, then <b>Upload files</b>. Drag in your one file, <code>index.html</code>. That is the whole website.</li>
           <li>Click <b>Commit changes</b>.</li>
         </ol>
         <p class="tip">On a phone and the buttons are missing? Open the Chrome menu and tick <b>Desktop site</b>.</p>
@@ -536,7 +534,7 @@ input:focus,textarea:focus{border-color:var(--seen); outline:none; box-shadow:0 
           <li>Under <b>Import Git Repository</b>, choose GitHub. The first time, click <b>Install</b>, pick <b>Only select repositories</b>, choose your repo and confirm.</li>
           <li>Click <b>Import</b> next to your repository.</li>
           <li>Framework preset: <b>Other</b>. Leave every build setting empty. Click <b>Deploy</b>.</li>
-          <li>Wait about 20 seconds. Click your new address, like <code>priya-raman.vercel.app</code>. You're live.</li>
+          <li>Wait about 20 seconds. Click your new address, <code class="siteAddr">priya-raman-portfolio.vercel.app</code>. You're live.</li>
         </ol>
         <p class="tip">Want a different address? In your project, open <b>Settings</b>, then <b>Domains</b>, and edit the <code>.vercel.app</code> name if it's free.</p>
         <label class="check"><input type="checkbox" data-check="vercel-live"> My site is live</label>
@@ -1147,7 +1145,8 @@ function buildGallery(){
 }
 
 /* ============ Prompts ============ */
-function siteUrl(){ let u=(S.me.url||"").trim(); if(!u) return "https://YOUR-NAME.vercel.app"; if(!/^https?:\/\//.test(u)) u="https://"+u; return u.replace(/\/$/,""); }
+function repoName(){ const n=(S.me.name||S.me.callme||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""); return (n||"your-name")+"-portfolio"; }
+function siteUrl(){ let u=(S.me.url||"").trim(); if(!u) return "https://"+repoName()+".vercel.app"; if(!/^https?:\/\//.test(u)) u="https://"+u; return u.replace(/\/$/,""); }
 function displayName(){ return (S.me.callme||S.me.name||"").trim(); }
 function megaPrompt(){
   const me=S.me, W=WORLDS[S.dna.w], P=W.p[S.dna.p], O=OPENINGS[S.dna.o], G=SIGNATURES[S.dna.s], V=VOICES[S.dna.v];
@@ -1166,10 +1165,9 @@ function megaPrompt(){
     if(has("experience")) L.push("- Internships, roles, clubs:\n"+me.experience.trim().split(/\n+/).map(x=>"  - "+x.trim()).join("\n"));
     if(has("achieve")) L.push("- Achievements and certifications:\n"+me.achieve.trim().split(/\n+/).map(x=>"  - "+x.trim()).join("\n"));
     row("Beyond code","beyond"); row("Email","email"); row("LinkedIn","linkedin"); row("GitHub","github");
-    if(me.photo) L.push("- Photo: I will upload a file named photo.jpg next to index.html.");
   } else {
     L.push("I have not told you about myself yet. BEFORE building anything, ask me ALL of these in ONE message, then wait for my single reply. Tell me short answers are fine and I can skip any question:");
-    L.push("1. Full name and what the site should call me  2. Degree, department, year and college  3. One line about what I build or love doing  4. Three words my friends use for me  5. Skills (I'll mark my strongest with *)  6. Projects: name, what it does, tools, link  7. Internships, roles, clubs  8. Achievements and certifications  9. Hobbies and interests beyond code  10. What I'm looking for next  11. Email, LinkedIn and GitHub links  12. Whether I have a photo (photo.jpg)");
+    L.push("1. Full name and what the site should call me  2. Degree, department, year and college  3. One line about what I build or love doing  4. Three words my friends use for me  5. Skills (I'll mark my strongest with *)  6. Projects: name, what it does, tools, link  7. Internships, roles, clubs  8. Achievements and certifications  9. Hobbies and interests beyond code  10. What I'm looking for next  11. Email, LinkedIn and GitHub links");
   }
   L.push("");
   L.push("## MY PORTFOLIO DNA (follow it exactly)");
@@ -1206,11 +1204,11 @@ function megaPrompt(){
   L.push("- Mobile first: perfect at 360px wide, then tablet and desktop. Tap targets at least 44px. No sideways scrolling.");
   L.push("- Accessible: semantic HTML, alt text, visible keyboard focus, works with keyboard only.");
   L.push("- Fast and simple: plain HTML, CSS and JavaScript. No frameworks or libraries; Google Fonts is the only external file.");
-  if(me.photo) L.push("- Photo: use <img src=\"photo.jpg\"> with good alt text, and a designed monogram of my initials as a fallback if the photo fails to load.");
+  L.push("- No photos or image files: draw every visual (illustrations, icons, my monogram) with inline SVG and CSS, so the site is one single file.");
   L.push(`- Include a proper <title>, meta description and theme-color. My site will live at ${siteUrl()}.`);
   L.push("");
   L.push("## OUTPUT");
-  L.push("Give me ONE complete file named index.html with all CSS and JavaScript inside it, as a downloadable file. Write the complete code with nothing left out; it is fine for the file to be long. After the file: the list of sample items to replace, then three short bullet points on what you built, then two exciting upgrades I could ask for next.");
+  L.push("Give me exactly ONE file, named exactly index.html (lowercase, nothing else), as a downloadable file. Everything goes inside it: all CSS in a <style> tag, all JavaScript in a <script> tag, all visuals as inline SVG. No other files, no images, no separate .css or .js files; Google Fonts is the only external link. Write the complete code with nothing left out; it is fine for the file to be long. After the file: the list of sample items to replace, then three short bullet points on what you built, then two exciting upgrades I could ask for next.");
   return L.join("\n");
 }
 const REFINE = [
@@ -1252,6 +1250,7 @@ function renderPromptCards(sel, arr){
 function renderAll(){
   REELS.forEach(r=>paintReel(r.key));
   $("#dnaCode").textContent=dnaCode();
+  $$(".repoName").forEach(e=>e.textContent=repoName()); $$(".siteAddr").forEach(e=>e.textContent=siteUrl().replace(/^https?:\/\//,""));
   $("#combos").textContent=TOTAL.toLocaleString("en-US")+" possible combinations";
   applyPreview(); renderBrief();
   $("#megaPrompt").textContent=megaPrompt();
@@ -1411,7 +1410,7 @@ function heroShowcase(){
     [...stage.children].slice(0,-1).forEach(o=>{ o.classList.remove("on"); setTimeout(()=>o.remove(),600); });
     $("#scName").textContent=EMOJI[wi]+" "+W.n; $("#scVibe").textContent=W.v+" ("+W.p[pi][0]+" palette)";
     const slug=(displayName()||"your-name").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"your-name";
-    $("#scUrl").textContent=slug+".vercel.app";
+    $("#scUrl").textContent=repoName()+".vercel.app";
     [...dots.children].forEach((b,i)=>b.classList.toggle("on",i===k));
     $("#scUse").onclick=()=>{ S.dna.w=wi; S.dna.p=pi; save(); renderAll(); toast("World chosen: "+W.n); $("#s2").scrollIntoView({behavior:reduce?"auto":"smooth"}); };
   }
