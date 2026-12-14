@@ -104,7 +104,10 @@ kbd,code{font-family:var(--mono); font-size:.88em; background:#e3e7f1; padding:.
 .timeline{list-style:none; margin:0; padding:0; border-left:3px solid var(--seen)}
 .timeline li{position:relative; padding:0 0 22px 22px}
 .timeline li::before{content:""; position:absolute; left:-9px; top:5px; width:15px; height:15px; border-radius:50%; background:var(--ice); border:3px solid var(--seen)}
-.timeline li:last-child::before{background:var(--felt); border-color:var(--felt)}
+.timeline li.now::before{background:var(--felt); border-color:var(--felt); box-shadow:0 0 0 5px rgba(255,61,127,.18)}
+.timeline li.next::before{background:var(--found); border-color:var(--found)}
+.timeline .tag{display:inline-block; font-size:.7rem; font-weight:800; letter-spacing:.05em; border-radius:99px; padding:1px 8px; margin-left:6px; vertical-align:2px; color:#fff; background:var(--felt)}
+.timeline .next .tag{background:var(--found); color:var(--ink)}
 .timeline b{display:block; font-size:1.05rem}
 .timeline span{color:var(--ink-2); font-size:.95rem}
 .signed{display:inline-flex; align-items:center; gap:10px; margin-top:22px; padding:8px 14px 8px 8px; border-radius:99px; background:var(--paper); border:1px solid var(--line); font-size:.9rem; color:var(--ink); text-decoration:none}
@@ -343,9 +346,11 @@ input:focus,textarea:focus{border-color:var(--seen); outline:none; box-shadow:0 
         <div class="btn-row"><a class="btn blue" id="hostPf" href="#" target="_blank" rel="noopener">See my portfolio</a><a class="btn ghost" href="https://github.com/Bettina-Sam" target="_blank" rel="noopener">GitHub</a><a class="btn ghost" href="https://www.linkedin.com/in/bettina-anne-sam" target="_blank" rel="noopener">LinkedIn</a></div>
       </div>
       <ol class="timeline" aria-label="Where I've worked">
-        <li><b>Assistant Software Engineer, Rotation5</b><span>Aug 2023 to Feb 2026. My first paid role, for a US company: 1,000+ automated tests on a cross-platform app, and a 23-page product website.</span></li>
+        <li><b>Assistant Software Engineer, Rotation5 (USA)</b><span>Aug 2023 to Feb 2026. My first company: 1,000+ automated tests on a cross-platform app, and a 23-page product website.</span></li>
         <li><b>Machine Learning Intern, DRDO (ADE, Bengaluru)</b><span>Jun to Jul 2026. Built UAV Envelope, a physics-informed ML platform that predicts a drone's endurance, range and safety status.</span></li>
-        <li><b>Nellai System and Services</b><span>Now. Building an AI voice agent that answers customer-support calls.</span></li>
+        <li><b>Nellai System and Services</b><span>2026. Built an AI voice agent that answers customer-support calls.</span></li>
+        <li class="now"><b>Freelance Developer, Rotation5 <em class="tag">NOW</em></b><span>Until March 2027. Back with my first company, on a side quest.</span></li>
+        <li class="next"><b>Mu Sigma, Bengaluru <em class="tag">NEXT</em></b><span>From April 2027. Placed, and moving to Bengaluru for the next chapter.</span></li>
       </ol>
     </div>
     <div class="cols" style="margin-top:22px">
