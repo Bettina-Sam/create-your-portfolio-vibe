@@ -269,6 +269,16 @@ input:focus,textarea:focus{border-color:var(--seen); outline:none; box-shadow:0 
 .mp pre{flex:1; white-space:pre-wrap; overflow-wrap:anywhere; font-family:var(--mono); font-size:.82rem; background:var(--ice); padding:12px; border-radius:10px; margin:8px 0 10px}
 
 /* ===== Misc ===== */
+.peek{position:fixed; right:18px; bottom:18px; z-index:80; width:330px; background:#fff; border-radius:16px; box-shadow:0 18px 50px rgba(10,15,44,.35); border:3px solid var(--found); overflow:hidden; cursor:pointer; transform:translateY(130%); opacity:0; transition:transform .3s ease, opacity .3s ease; font:inherit; padding:0; text-align:left; color:var(--ink)}
+.peek.show{transform:none; opacity:1}
+.peek .pk-stage{position:relative; height:190px; overflow:hidden; background:#0a0f2c}
+.peek .pk-stage .mk{width:200%; height:380px; transform:scale(.5); transform-origin:0 0; right:auto; bottom:auto}
+.peek .pk-bar{display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 12px; font-size:.82rem; font-weight:800}
+.peek .pk-bar span:last-child{color:var(--seen); white-space:nowrap}
+.peek.flash{animation:pkflash .45s ease}
+@keyframes pkflash{0%{box-shadow:0 0 0 0 rgba(255,178,26,.9)}100%{box-shadow:0 0 0 14px rgba(255,178,26,0)}}
+@media (max-width:600px){.peek{width:200px; right:10px; bottom:10px}.peek .pk-stage{height:118px}.peek .pk-stage .mk{width:333%; height:393px; transform:scale(.3)}.peek .pk-bar{font-size:.72rem; padding:6px 9px}}
+@media (prefers-reduced-motion: reduce){.peek{transition:none}.peek.flash{animation:none}}
 .toast{position:fixed; left:50%; bottom:22px; transform:translate(-50%,140%); background:var(--ink); color:#fff; padding:12px 20px; border-radius:99px; font-weight:700; z-index:90; transition:transform .25s ease; max-width:90vw; text-align:center}
 .toast.show{transform:translate(-50%,0)}
 .demo-list{display:grid; gap:10px}
@@ -284,7 +294,7 @@ input:focus,textarea:focus{border-color:var(--seen); outline:none; box-shadow:0 
   .showcase,.acts-row{display:none !important}
   @page{size:A4; margin:14mm}
   body{background:#fff; font-size:10.5pt}
-  .bar,.machine,.preview-wrap,.btn,.btn-row,.pb-actions,.check,.toast,.no-print,.form,.privacy{display:none!important}
+  .bar,.machine,.preview-wrap,.peek,.btn,.btn-row,.pb-actions,.check,.toast,.no-print,.form,.privacy{display:none!important}
   .print-only{display:block}
   .step{padding:18px 0 6px; break-inside:auto}
   .panel,.card,.mp,.brief{border:1px solid #bbb; break-inside:avoid}
@@ -463,6 +473,7 @@ input:focus,textarea:focus{border-color:var(--seen); outline:none; box-shadow:0 
       </div>
       <div class="brief" id="brief"></div>
     </div>
+    <button type="button" class="peek" id="peek" aria-label="Live preview of your World. Tap to see it full size." tabindex="-1"><div class="pk-stage" id="pkStage"></div><div class="pk-bar"><span id="pkName"></span><span>See it big ↓</span></div></button>
     <p class="muted small" style="margin-top:10px">This is a sketch of your World in your colours and fonts. Claude builds the real, full site from it.</p>
     <details class="gallery" id="gallery">
       <summary>See all 36 Worlds side by side (the 12 boldest are first)</summary>
@@ -1101,6 +1112,25 @@ function applyPreview(){
   clearOp();
   $("#stage").innerHTML = mockHTML(S.dna.w, S.dna.p, previewName(), previewLine());
   $("#stageLabel").textContent = EMOJI[S.dna.w]+" "+W.n+", "+W.p[S.dna.p][0]+" palette";
+  paintPeek();
+}
+/* Live mini preview: floats beside the DNA machine while the big preview is off screen */
+let peekKey="", machineOn=false, stageOn=false, peekUsed=false;
+function paintPeek(){
+  const k=S.dna.w+"-"+S.dna.p, pk=$("#peek"); if(!pk) return;
+  $("#pkName").textContent=EMOJI[S.dna.w]+" "+WORLDS[S.dna.w].n+" · "+WORLDS[S.dna.w].p[S.dna.p][0];
+  if(k===peekKey) return; peekKey=k;
+  $("#pkStage").innerHTML=mockHTML(S.dna.w, S.dna.p, previewName(), previewLine());
+  if(pk.classList.contains("show")){ pk.classList.remove("flash"); void pk.offsetWidth; pk.classList.add("flash"); }
+}
+function updatePeek(){ $("#peek").classList.toggle("show", peekUsed && machineOn && !stageOn); }
+function initPeek(){
+  const pk=$("#peek"); if(!pk || !("IntersectionObserver" in window)) return;
+  pk.onclick=()=>$("#stage").scrollIntoView({behavior:reduce?"auto":"smooth", block:"center"});
+  new IntersectionObserver(es=>{ es.forEach(e=>{ if(e.target.id==="machine") machineOn=e.isIntersecting; else stageOn=e.intersectionRatio>=.6; }); updatePeek(); },{threshold:[0,.6]})
+    .observe($("#machine"));
+  new IntersectionObserver(es=>{ es.forEach(e=>{ stageOn=e.intersectionRatio>=.6; }); updatePeek(); },{threshold:[0,.6]}).observe($("#stage"));
+  $("#machine").addEventListener("click", e=>{ if(e.target.closest("button")){ peekUsed=true; updatePeek(); } });
 }
 function renderBrief(){
   const W=WORLDS[S.dna.w], P=W.p[S.dna.p], O=OPENINGS[S.dna.o], G=SIGNATURES[S.dna.s], V=VOICES[S.dna.v];
@@ -1208,7 +1238,7 @@ function renderPromptCards(sel, arr){
 function renderAll(){
   REELS.forEach(r=>paintReel(r.key));
   $("#dnaCode").textContent=dnaCode();
-  $("#combos").textContent=TOTAL.toLocaleString("en-IN")+" possible combinations";
+  $("#combos").textContent=TOTAL.toLocaleString("en-US")+" possible combinations";
   applyPreview(); renderBrief();
   $("#megaPrompt").textContent=megaPrompt();
   renderPromptCards("#refinePrompts", REFINE);
@@ -1279,10 +1309,10 @@ function buildChips(){
 
 /* ============ Wire up ============ */
 function init(){
-  $("#hostLine").textContent=`A masterclass by ${CONFIG.host} at ${CONFIG.college}.`;
+  $("#hostLine").textContent=`A masterclass by ${CONFIG.host}.`;
   $("#hostPf").href=CONFIG.hostPortfolio;
   console.log("%cBe Seen. Be Found. Be Felt.%c\nDesigned and built by Bettina Anne Sam", "font:800 20px sans-serif;color:#2335e8", "font:14px sans-serif");
-  $("#footHost").innerHTML=`For the seminar at ${esc(CONFIG.college)}. Portfolio: <a href="${CONFIG.hostPortfolio}" target="_blank" rel="noopener">${CONFIG.hostPortfolio.replace(/^https?:\/\//,"").replace(/\/$/,"")}</a>.`;
+  $("#footHost").innerHTML=`Portfolio: <a href="${CONFIG.hostPortfolio}" target="_blank" rel="noopener">${CONFIG.hostPortfolio.replace(/^https?:\/\//,"").replace(/\/$/,"")}</a>.`;
   buildChips();
   // Me-Map
   $$("[data-me]").forEach(el=>{
@@ -1376,6 +1406,7 @@ function heroShowcase(){
 }
 init();
 heroShowcase();
+initPeek();
 </script>
 </body>
 </html>
