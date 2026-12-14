@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Be Seen. Be Found. Be Felt. | Seminar Companion</title>
+<meta name="author" content="Bettina Anne Sam">
+<meta name="description" content="By Bettina Anne Sam. Build your personal portfolio with AI, put it online for free, make it discoverable, and step into immersive tech. The step-by-step companion for the seminar.">
+<meta name="theme-color" content="#2335e8">
+<meta property="og:title" content="Be Seen. Be Found. Be Felt.">
+<meta property="og:description" content="Spin your portfolio DNA, copy your prompt, go live in one session.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232335e8'/%3E%3Ccircle cx='22' cy='32' r='8' fill='%23ffb21a'/%3E%3Ccircle cx='42' cy='32' r='8' fill='%23ff3d7f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap" rel="stylesheet">
+<style>
+/* ===== Tokens ===== */
+:root{
+  --ice:#eef1f6;        /* page */
+  --paper:#ffffff;      /* surfaces */
+  --ink:#0a0f2c;        /* text */
+  --ink-2:#4a5173;      /* secondary text */
+  --line:#cfd5e4;
+  --seen:#2335e8;       /* ultramarine: Be Seen */
+  --found:#ffb21a;      /* marigold: Be Found */
+  --felt:#ff3d7f;       /* flare: Be Felt */
+  --ok:#0f8a5f;
+  --r-s:6px; --r-m:14px; --r-l:28px;
+  --font:"Bricolage Grotesque", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{animation:none!important; transition:none!important}}
+body{margin:0; background:var(--ice); color:var(--ink); font-family:var(--font); font-size:17px; line-height:1.55; font-variation-settings:"opsz" 14}
+img{max-width:100%}
+a{color:var(--seen); text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--felt); outline-offset:3px; border-radius:4px}
+.wrap{max-width:1120px; margin:0 auto; padding:0 20px}
+.prose{max-width:66ch}
+h1,h2,h3{line-height:1.05; margin:0; font-variation-settings:"opsz" 96}
+h2{font-size:clamp(2rem,5vw,3.4rem); font-weight:750; letter-spacing:-.02em}
+h3{font-size:1.3rem; font-weight:700; letter-spacing:-.01em; margin-bottom:.4rem}
+p{margin:.5rem 0 1rem}
+.muted{color:var(--ink-2)}
+.small{font-size:.9rem}
+kbd,code{font-family:var(--mono); font-size:.88em; background:#e3e7f1; padding:.1em .4em; border-radius:5px}
+
+/* ===== Top bar / step rail ===== */
+.bar{position:sticky; top:0; z-index:40; background:rgba(238,241,246,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex; align-items:center; gap:14px; height:58px}
+.brand{display:flex; gap:6px; align-items:center; font-weight:800; text-decoration:none; color:var(--ink); white-space:nowrap}
+.dots{display:inline-flex; gap:3px}
+.dots i{width:10px; height:10px; border-radius:50%; display:block}
+@media (max-width:600px){.brand .bt{display:none}}
+.rail{min-width:0; display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; margin-left:auto; padding:4px 0}
+.rail::-webkit-scrollbar{display:none}
+.rail a{flex:0 0 auto; text-decoration:none; color:var(--ink); font-size:.86rem; font-weight:600; padding:6px 11px; border-radius:99px; border:1.5px solid var(--line); background:var(--paper)}
+.rail a.done{background:var(--ink); color:#fff; border-color:var(--ink)}
+.rail a:hover{border-color:var(--ink)}
+
+/* ===== Hero ===== */
+.hero{padding:clamp(40px,8vw,96px) 0 40px}
+.hero h1{font-size:clamp(3.4rem,13vw,9.5rem); font-weight:800; letter-spacing:-.045em; line-height:.86}
+.hero h1 span{display:block}
+.hero h1 .s{color:var(--seen)}
+.hero h1 .f{color:var(--ink); -webkit-text-stroke:0}
+.hero h1 .f{color:transparent; -webkit-text-stroke:2px var(--ink)}
+.hero h1 .x{color:var(--felt)}
+.hero-grid{display:grid; grid-template-columns:1.25fr 1fr; gap:40px; align-items:end}
+.hero .lede{font-size:clamp(1.1rem,2.2vw,1.35rem); max-width:36ch; margin-top:28px}
+.host{margin-top:18px; font-size:.95rem; color:var(--ink-2)}
+.acts{display:grid; gap:10px}
+.act{display:grid; grid-template-columns:14px 1fr; gap:12px; align-items:start; background:var(--paper); border-radius:var(--r-m); padding:14px 16px; border:1px solid var(--line)}
+.act i{width:14px; height:14px; border-radius:50%; margin-top:6px}
+.act b{display:block; font-size:1.05rem}
+.act span{font-size:.93rem; color:var(--ink-2)}
+@media (max-width:820px){.hero-grid{grid-template-columns:1fr}}
+
+/* ===== Host + signature mark ===== */
+.host-sec{padding-top:40px}
+.host-grid{display:grid; grid-template-columns:1fr 1fr; gap:36px; align-items:start}
+@media (max-width:860px){.host-grid{grid-template-columns:1fr}}
+.mark{display:inline-grid; place-items:center; width:64px; height:64px; border-radius:18px; background:var(--ink); color:#fff; font-weight:800; letter-spacing:-.02em; font-size:1.2rem; margin-bottom:14px; box-shadow:5px 5px 0 var(--felt)}
+.timeline{list-style:none; margin:0; padding:0; border-left:3px solid var(--seen)}
+.timeline li{position:relative; padding:0 0 22px 22px}
+.timeline li::before{content:""; position:absolute; left:-9px; top:5px; width:15px; height:15px; border-radius:50%; background:var(--ice); border:3px solid var(--seen)}
+.timeline li:last-child::before{background:var(--felt); border-color:var(--felt)}
+.timeline b{display:block; font-size:1.05rem}
+.timeline span{color:var(--ink-2); font-size:.95rem}
+.signed{display:inline-flex; align-items:center; gap:10px; margin-top:22px; padding:8px 14px 8px 8px; border-radius:99px; background:var(--paper); border:1px solid var(--line); font-size:.9rem; color:var(--ink); text-decoration:none}
+.signed .mark{width:34px; height:34px; font-size:.72rem; border-radius:10px; margin:0; box-shadow:3px 3px 0 var(--felt)}
+.foot-sign{display:flex; gap:16px; align-items:center; flex-wrap:wrap; padding:22px; border-radius:var(--r-l); background:var(--ink); color:#fff; margin-bottom:18px}
+.foot-sign .mark{background:#fff; color:var(--ink); margin:0}
+.foot-sign a{color:var(--found)}
+/* ===== Buttons ===== */
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; font:inherit; font-weight:700; font-size:1rem; padding:13px 20px; min-height:48px; border-radius:99px; border:2px solid var(--ink); background:var(--ink); color:#fff; cursor:pointer; text-decoration:none; transition:transform .12s ease}
+.btn:active{transform:translateY(1px) scale(.98)}
+.btn.ghost{background:transparent; color:var(--ink)}
+.btn.blue{background:var(--seen); border-color:var(--seen)}
+.btn.pink{background:var(--felt); border-color:var(--felt)}
+.btn.small{padding:8px 14px; min-height:40px; font-size:.92rem}
+.btn-row{display:flex; flex-wrap:wrap; gap:10px; margin-top:16px}
+
+/* ===== Steps ===== */
+.step{padding:72px 0 24px; scroll-margin-top:64px}
+.step-head{display:grid; grid-template-columns:auto 1fr; gap:4px 22px; align-items:baseline; margin-bottom:26px}
+.num{font-size:clamp(3rem,8vw,5.5rem); font-weight:800; line-height:.8; letter-spacing:-.05em; color:var(--seen)}
+.step[data-act="found"] .num{color:#d18a00}
+.step[data-act="felt"] .num{color:var(--felt)}
+.step-head p{grid-column:2; margin:6px 0 0; color:var(--ink-2); max-width:60ch}
+.panel{background:var(--paper); border:1px solid var(--line); border-radius:var(--r-l); padding:clamp(18px,3vw,30px)}
+.cols{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+.cols.two{grid-template-columns:repeat(2,1fr)}
+@media (max-width:860px){.cols,.cols.two{grid-template-columns:1fr}}
+.card{background:var(--paper); border:1px solid var(--line); border-radius:var(--r-m); padding:20px}
+.card h3{display:flex; justify-content:space-between; gap:10px; align-items:center}
+ol.how{padding-left:1.3rem; margin:.4rem 0 0}
+ol.how li{margin:.35rem 0; padding-left:.2rem}
+.tip{border-left:4px solid var(--found); background:#fff7e6; padding:10px 14px; border-radius:0 10px 10px 0; font-size:.94rem; margin-top:14px}
+.warn{border-left-color:var(--felt); background:#fff0f5}
+.check{display:flex; gap:10px; align-items:center; margin-top:16px; font-weight:600; cursor:pointer; user-select:none}
+.check input{width:22px; height:22px; accent-color:var(--ok)}
+.tag{font-size:.78rem; font-weight:700; padding:3px 9px; border-radius:99px; background:var(--ice); color:var(--ink-2); white-space:nowrap}
+
+/* ===== Me-Map form ===== */
+.form{display:grid; grid-template-columns:1fr 1fr; gap:14px 18px}
+.form .full{grid-column:1/-1}
+@media (max-width:720px){.form{grid-template-columns:1fr}}
+label.f{display:block; font-weight:650; font-size:.95rem}
+label.f small{display:block; font-weight:400; color:var(--ink-2); font-size:.84rem; margin-top:1px}
+input[type=text],input[type=email],input[type=url],textarea{width:100%; margin-top:6px; font:inherit; font-size:16px; padding:11px 13px; border-radius:10px; border:1.5px solid var(--line); background:#fbfcfe; color:var(--ink)}
+textarea{min-height:96px; resize:vertical}
+input::placeholder,textarea::placeholder{color:#a3aac0; opacity:1; font-weight:400}
+input:focus,textarea:focus{border-color:var(--seen); outline:none; box-shadow:0 0 0 3px rgba(35,53,232,.18)}
+.chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:-4px}
+.chip{font:inherit; font-size:.88rem; font-weight:600; padding:7px 12px; min-height:36px; border-radius:99px; border:1.5px solid var(--line); background:#fff; color:var(--ink); cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip.on{background:var(--seen); border-color:var(--seen); color:#fff}
+.chip.star{background:var(--found); border-color:#d18a00; color:var(--ink)}
+.chip-hint{font-size:.82rem; color:var(--ink-2); margin:-2px 0 0}
+.selects{display:flex; gap:8px; flex-wrap:wrap; margin-top:-4px}
+.selects select{font:inherit; font-size:15px; padding:9px 10px; border-radius:10px; border:1.5px solid var(--line); background:#fff; color:var(--ink); min-height:42px}
+.quick{background:#eef0ff; border-radius:var(--r-m); padding:12px 16px; margin-bottom:18px; font-size:.95rem}
+.privacy{display:flex; gap:10px; align-items:flex-start; font-size:.9rem; color:var(--ink-2); margin-top:14px}
+
+/* ===== Slot machine (the one loud thing) ===== */
+.machine{background:var(--seen); border-radius:36px; padding:clamp(16px,3vw,30px); color:#fff; position:relative; box-shadow:inset 0 -10px 0 rgba(0,0,0,.18)}
+.marquee{display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:18px}
+.marquee h3{font-size:clamp(1.5rem,3.5vw,2.2rem); margin:0; letter-spacing:-.02em}
+.bulbs{display:flex; gap:7px}
+.bulbs i{width:11px; height:11px; border-radius:50%; background:var(--found); box-shadow:0 0 0 3px rgba(255,178,26,.25)}
+.bulbs i:nth-child(even){background:var(--felt); box-shadow:0 0 0 3px rgba(255,61,127,.25)}
+.machine.spinning .bulbs i{animation:blink .35s steps(2) infinite}
+.machine.spinning .bulbs i:nth-child(even){animation-delay:.17s}
+@keyframes blink{50%{opacity:.25}}
+.reels{display:grid; grid-template-columns:1.6fr 1fr 1fr 1fr 1fr; gap:10px}
+@media (max-width:980px){.reels{grid-template-columns:1fr 1fr}.reel.world{grid-column:1/-1}}
+@media (max-width:460px){.reels{grid-template-columns:1fr; gap:8px}.reel{min-height:0}.window{padding:4px 2px 8px}}
+.reel{background:#fff; color:var(--ink); border-radius:18px; padding:12px 12px 10px; display:flex; flex-direction:column; min-height:176px; position:relative; overflow:hidden}
+.reel .rl{font-size:.8rem; font-weight:700; color:var(--ink-2); display:flex; justify-content:space-between; align-items:center}
+.window{flex:1; display:flex; flex-direction:column; justify-content:center; padding:8px 2px; overflow:hidden}
+.window .val{font-size:1.28rem; font-weight:760; line-height:1.1; letter-spacing:-.01em}
+.reel.world .val{font-size:clamp(1.4rem,2.6vw,1.9rem)}
+.window .sub{font-size:.84rem; color:var(--ink-2); margin-top:6px; line-height:1.35}
+.reel.blur .val,.reel.blur .sub{filter:blur(1.2px); opacity:.75}
+.reel .ctl{display:flex; gap:6px; align-items:center}
+.reel .ctl button{font:inherit; font-size:.85rem; font-weight:700; border:1.5px solid var(--line); background:#fff; border-radius:99px; min-width:36px; height:34px; cursor:pointer; color:var(--ink)}
+.reel .ctl .lock{margin-left:auto; padding:0 12px}
+.reel.locked{box-shadow:inset 0 0 0 3px var(--found)}
+.reel.locked .lock{background:var(--found); border-color:var(--found)}
+.sw{display:flex; gap:4px; margin-top:8px}
+.sw i{flex:1; height:18px; border-radius:4px; border:1px solid rgba(0,0,0,.12)}
+.lever{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:18px}
+.spin{font:inherit; font-size:1.25rem; font-weight:800; padding:16px 30px; border-radius:99px; border:0; background:var(--found); color:var(--ink); cursor:pointer; box-shadow:0 6px 0 #b77800; transition:transform .1s, box-shadow .1s}
+.spin:active{transform:translateY(5px); box-shadow:0 1px 0 #b77800}
+.roll{display:flex; gap:8px; align-items:center; margin-left:auto; flex-wrap:wrap}
+.roll input{width:150px; margin:0; background:#fff}
+.roll .btn{border-color:#fff; background:transparent; color:#fff}
+.dna{margin-top:16px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; font-size:.95rem}
+.dna code{background:rgba(255,255,255,.16); color:#fff; font-size:1.05rem; padding:6px 12px; letter-spacing:.04em}
+.combos{opacity:.85}
+
+/* Live preview card: wears the chosen World */
+.preview-wrap{display:grid; grid-template-columns:1.1fr 1fr; gap:20px; margin-top:22px; align-items:stretch}
+@media (max-width:860px){.preview-wrap{grid-template-columns:1fr}}
+/* Stage: a live sketch of the chosen World */
+.stage{position:relative; height:340px; border-radius:var(--r-l); overflow:hidden; border:1px solid var(--line); background:#fff}
+.stage-bar{display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-top:10px}
+.mk{position:absolute; inset:0; overflow:hidden; background:var(--b); color:var(--i); font-family:var(--fb); font-size:14px; line-height:1.35}
+.mk .d{font-family:var(--fd)}
+.mk .ln{height:7px; border-radius:3px; background:currentColor; opacity:.16; margin:7px 0}
+.mk .blink, .op .blink{animation:mkblink 1s steps(2) infinite}
+@keyframes mkblink{50%{opacity:0}}
+.op{position:absolute; inset:0; z-index:5; background:var(--b); color:var(--i); display:grid; place-items:center; font-family:var(--fd); transition:opacity .45s ease; overflow:hidden; text-align:center; padding:16px}
+.op.clear{background:transparent}
+.op.out{opacity:0}
+.op .big{font-size:clamp(2rem,6vw,3.2rem); line-height:1}
+.brief h3{font-size:1.5rem}
+.brief .row{display:grid; grid-template-columns:40px 1fr; gap:12px; padding:12px 0; border-top:1px solid var(--line)}
+.brief .ic{width:40px; height:40px; border-radius:12px; display:grid; place-items:center; font-size:1.25rem; background:var(--ice)}
+.brief .row b{display:block}
+.brief .row span{font-size:.92rem; color:var(--ink-2)}
+.brief blockquote{margin:8px 0 0; padding:10px 14px; background:var(--ice); border-radius:12px; font-size:.95rem; color:var(--ink)}
+.palette-strip{display:flex; height:30px; border-radius:8px; overflow:hidden; margin-top:6px; border:1px solid var(--line)}
+.palette-strip i{flex:1}
+.gallery{margin-top:22px; background:var(--paper); border:1px solid var(--line); border-radius:var(--r-l); padding:16px 20px}
+.gallery summary{cursor:pointer; font-weight:750; font-size:1.1rem; min-height:32px}
+.g-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:14px; margin-top:12px}
+.g-card{font:inherit; text-align:left; background:none; border:0; padding:0; cursor:pointer; color:var(--ink)}
+.g-card .thumb{position:relative; height:170px; border-radius:14px; overflow:hidden; border:2px solid var(--line)}
+.g-card .thumb .mk{width:200%; height:340px; transform:scale(.5); transform-origin:0 0; right:auto; bottom:auto}
+.g-card.sel .thumb{border-color:var(--seen); box-shadow:0 0 0 3px rgba(35,53,232,.25)}
+.g-card > b{display:block; margin-top:6px}
+.g-card > span{font-size:.85rem; color:var(--ink-2)}
+.g-card .hot{display:inline-block; font-size:.68rem; font-weight:800; letter-spacing:.06em; color:#fff; background:linear-gradient(90deg,var(--felt),#ff8a3d); border-radius:999px; padding:1px 8px; margin-left:6px; vertical-align:2px}
+.pv{--pb:#fff; --ps:#f3f3f3; --pi:#111; --pa:#e00; --pa2:#06c; background:var(--pb); color:var(--pi); border-radius:var(--r-l); padding:26px; border:1px solid var(--line); position:relative; overflow:hidden; min-height:300px; transition:background .35s, color .35s}
+.pv .pv-world{font-family:var(--pfb); font-size:.9rem; opacity:.8}
+.pv .pv-name{font-family:var(--pfd); font-size:clamp(2.2rem,5.4vw,3.6rem); line-height:1; margin:12px 0 8px; color:var(--pi); word-break:break-word}
+.pv .pv-line{font-family:var(--pfb); font-size:1.05rem; max-width:34ch}
+.pv .pv-card{background:var(--ps); border-radius:12px; padding:12px 14px; margin-top:16px; font-family:var(--pfb); font-size:.92rem; border-left:6px solid var(--pa)}
+.pv .pv-btns{display:flex; gap:8px; margin-top:16px; flex-wrap:wrap}
+.pv .pv-btns span{font-family:var(--pfb); font-weight:700; padding:9px 16px; border-radius:99px; background:var(--pa); color:var(--pb); font-size:.92rem}
+.pv .pv-btns span+span{background:transparent; color:var(--pi); box-shadow:inset 0 0 0 2px var(--pa2)}
+.pv .pv-sw{position:absolute; right:16px; top:16px; display:flex; gap:4px}
+.pv .pv-sw i{width:14px; height:14px; border-radius:50%; border:1px solid rgba(127,127,127,.4)}
+.brief{background:var(--paper); border-radius:var(--r-l); border:1px solid var(--line); padding:22px}
+.brief dt{font-weight:750; margin-top:10px}
+.brief dd{margin:2px 0 0; color:var(--ink-2); font-size:.94rem}
+
+/* ===== Prompt boxes ===== */
+.promptbox{position:relative; background:#0d1440; color:#e9ecff; border-radius:var(--r-m); padding:18px; margin-top:12px}
+.promptbox pre{margin:0; white-space:pre-wrap; word-break:break-word; font-family:var(--mono); font-size:.86rem; line-height:1.55; max-height:420px; overflow:auto}
+.promptbox.short pre{max-height:none}
+.promptbox .btn{position:sticky}
+.pb-actions{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px}
+.pb-actions .btn{border-color:#fff}
+.pb-actions .btn.ghost{color:#fff}
+.mini-prompts{display:grid; grid-template-columns:repeat(2,1fr); gap:14px}
+@media (max-width:860px){.mini-prompts{grid-template-columns:1fr}}
+.mp{background:var(--paper); border:1px solid var(--line); border-radius:var(--r-m); padding:16px; display:flex; flex-direction:column}
+.mp{min-width:0}
+.mp pre{flex:1; white-space:pre-wrap; overflow-wrap:anywhere; font-family:var(--mono); font-size:.82rem; background:var(--ice); padding:12px; border-radius:10px; margin:8px 0 10px}
+
+/* ===== Misc ===== */
+.toast{position:fixed; left:50%; bottom:22px; transform:translate(-50%,140%); background:var(--ink); color:#fff; padding:12px 20px; border-radius:99px; font-weight:700; z-index:90; transition:transform .25s ease; max-width:90vw; text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.demo-list{display:grid; gap:10px}
+.demo-list a{display:flex; justify-content:space-between; gap:10px; padding:14px 16px; border-radius:12px; background:var(--ice); text-decoration:none; color:var(--ink); font-weight:650}
+.foot{padding:60px 0 80px; color:var(--ink-2); font-size:.92rem}
+.foot .btn{margin-top:10px}
+.tbl{width:100%; border-collapse:collapse; font-size:.92rem}
+.tbl th,.tbl td{text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top}
+.print-only{display:none}
+
+/* ===== Print = offline backup booklet ===== */
+@media print{
+  @page{size:A4; margin:14mm}
+  body{background:#fff; font-size:10.5pt}
+  .bar,.machine,.preview-wrap,.btn,.btn-row,.pb-actions,.check,.toast,.no-print,.form,.privacy{display:none!important}
+  .print-only{display:block}
+  .step{padding:18px 0 6px; break-inside:auto}
+  .panel,.card,.mp,.brief{border:1px solid #bbb; break-inside:avoid}
+  .promptbox{background:#fff; color:#000; border:1px solid #888}
+  .promptbox pre{max-height:none; overflow:visible}
+  .hero{padding:10px 0}
+  .hero h1{font-size:46pt}
+  a{color:#000}
+  .deck-world{break-inside:avoid; border:1px solid #bbb; border-radius:10px; padding:10px 12px; margin:0 0 8px}
+  .deck-world h4{margin:0 0 4px; font-size:12pt}
+  .deck-world p{margin:2px 0; font-size:9.5pt}
+  .deck-sw{display:flex; gap:10px; flex-wrap:wrap; font-size:8.5pt}
+  .deck-sw span i{display:inline-block; width:10px; height:10px; border:1px solid #999; margin-right:2px; vertical-align:middle; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+  .pagebreak{break-before:page}
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Back to top"><span class="dots" aria-hidden="true"><i style="background:var(--seen)"></i><i style="background:var(--found)"></i><i style="background:var(--felt)"></i></span> <span class="bt">Seen / Found / Felt</span></a>
+    <nav class="rail" id="rail" aria-label="Steps"></nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1><span class="s">Be seen.</span><span class="f">Be found.</span><span class="x">Be felt.</span></h1>
+      <p class="lede">In the next two and a half hours you will build a portfolio that could only be yours, put it on the internet for free, make it findable, and step inside it.</p>
+      <p class="host" id="hostLine"></p>
+      <a class="signed" href="#host"><span class="mark" aria-hidden="true">BAS</span><span>Designed and built by <b>Bettina Anne Sam</b></span></a>
+      <div class="btn-row"><a class="btn blue" href="#s0">Start with step 0</a><a class="btn ghost" href="#s2">Spin my DNA</a></div>
+    </div>
+    <div class="acts" aria-label="The three parts of today">
+      <div class="act"><i style="background:var(--seen)"></i><div><b>Be seen</b><span>Build a personal portfolio with AI. Your facts, your style, nobody else's.</span></div></div>
+      <div class="act"><i style="background:var(--found)"></i><div><b>Be found</b><span>Put it live on Vercel, then make Google, LinkedIn and recruiters find it.</span></div></div>
+      <div class="act"><i style="background:var(--felt)"></i><div><b>Be felt</b><span>AR, VR and WebXR: turn a web page into a place people can stand inside.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOST -->
+<section class="step host-sec" id="host">
+  <div class="wrap">
+    <div class="host-grid">
+      <div>
+        <div class="mark" aria-hidden="true">BAS</div>
+        <h2>Hi, I'm Bettina.</h2>
+        <p class="prose" style="font-size:1.15rem">Final-year B.Tech IT student (CGPA 9.64) and full-stack developer. I build things that people can use, then I build things people can step inside. Today I'll show you how I do it, using only free tools.</p>
+        <div class="btn-row"><a class="btn blue" id="hostPf" href="#" target="_blank" rel="noopener">See my portfolio</a><a class="btn ghost" href="https://github.com/Bettina-Sam" target="_blank" rel="noopener">GitHub</a><a class="btn ghost" href="https://www.linkedin.com/in/bettina-anne-sam" target="_blank" rel="noopener">LinkedIn</a></div>
+      </div>
+      <ol class="timeline" aria-label="Where I've worked">
+        <li><b>Assistant Software Engineer, Rotation5</b><span>Aug 2023 to Feb 2026. My first paid role, for a US company: 1,000+ automated tests on a cross-platform app, and a 23-page product website.</span></li>
+        <li><b>Machine Learning Intern, DRDO (ADE, Bengaluru)</b><span>Jun to Jul 2026. Built UAV Envelope, a physics-informed ML platform that predicts a drone's endurance, range and safety status.</span></li>
+        <li><b>Nellai System and Services</b><span>Now. Building an AI voice agent that answers customer-support calls.</span></li>
+      </ol>
+    </div>
+    <div class="cols" style="margin-top:22px">
+      <div class="card"><h3>Things I've built</h3><p class="small">LabLens (37 interactive 3D models, camera AR and 22 WebXR labs), ResQHub (live disaster map in English, Hindi and Tamil), BridgeTalk (live-captioned multilingual rooms), and the VR stories Hope of Life and The Birth of Hope.</p></div>
+      <div class="card"><h3>Wins</h3><p class="small">1st place, NEC National Symposium. Technoxian World Cup 2024, national level. 1,000+ SkillRack problems solved. HackerRank certified in SQL, Java, C, Python and JavaScript.</p></div>
+      <div class="card"><h3>Why I'm telling you this</h3><p class="small">None of it would have reached the right people without a portfolio, a GitHub and a LinkedIn that showed the proof. That's what you're building today.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 0 -->
+<section class="step" id="s0" data-act="seen">
+  <div class="wrap">
+    <div class="step-head"><div class="num">0</div><h2>Get your three accounts</h2><p>Claude builds the site, GitHub stores it, Vercel puts it online. All three are free. Do this before the session if you can: verification codes are slow on busy Wi-Fi.</p></div>
+    <div class="cols">
+      <div class="card">
+        <h3>Claude <span class="tag">builds</span></h3>
+        <ol class="how">
+          <li>Open <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> in Chrome (laptop) or install the Claude app (phone).</li>
+          <li>Choose <b>Continue with Google</b>, or type your email and open the login link it sends you.</li>
+          <li>Enter your name and confirm your age.</li>
+          <li>If it asks for a phone number, enter it and type the code from the SMS.</li>
+          <li>Stay on the <b>Free</b> plan. You do not need to pay for anything today.</li>
+        </ol>
+        <p class="tip">Save your free messages for the session. One well-filled prompt is worth ten quick ones.</p>
+        <label class="check"><input type="checkbox" data-check="acc-claude"> I'm signed in to Claude</label>
+      </div>
+      <div class="card">
+        <h3>GitHub <span class="tag">stores</span></h3>
+        <ol class="how">
+          <li>Open <a href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup</a>.</li>
+          <li>Enter your email and a strong password.</li>
+          <li>Pick a <b>professional username</b>: <code>priya-raman</code>, not <code>cool_boy_007</code>. It appears in your links forever.</li>
+          <li>Solve the verification puzzle.</li>
+          <li>Type the code GitHub emails you. Skip the personalisation questions.</li>
+        </ol>
+        <p class="tip">GitHub may later ask you to turn on two-factor authentication. Use the GitHub Mobile app or any authenticator app.</p>
+        <label class="check"><input type="checkbox" data-check="acc-github"> I have a GitHub account</label>
+      </div>
+      <div class="card">
+        <h3>Vercel <span class="tag">publishes</span></h3>
+        <ol class="how">
+          <li>Open <a href="https://vercel.com/signup" target="_blank" rel="noopener">vercel.com/signup</a>.</li>
+          <li>Choose the <b>Hobby</b> plan (personal projects, free).</li>
+          <li>Type your name.</li>
+          <li>Choose <b>Continue with GitHub</b>, not email.</li>
+          <li>Click <b>Authorize Vercel</b>. You land on your empty dashboard.</li>
+        </ol>
+        <p class="tip">Signing up with GitHub lets Vercel see your repositories later, so publishing is one click.</p>
+        <label class="check"><input type="checkbox" data-check="acc-vercel"> I'm signed in to Vercel with GitHub</label>
+      </div>
+    </div>
+    <p class="muted small" style="margin-top:14px">Button names on these sites change from time to time. If a label looks slightly different, look for the closest match.</p>
+  </div>
+</section>
+
+<!-- STEP 1 -->
+<section class="step" id="s1" data-act="seen">
+  <div class="wrap">
+    <div class="step-head"><div class="num">1</div><h2>Fill your Me-Map</h2><p>AI can only be honest about you if you tell it the truth. Fill what you can; everything is optional. Leave it all blank and Claude will ask you these questions in one message instead.</p></div>
+    <div class="panel print-only"><p>Write your answers in your phone's notes app:</p><ol class="how"><li>Full name, and what the site should call you</li><li>Degree, department, year and college</li><li>In one line, what you build or love doing</li><li>Three words your friends would use for you</li><li>What you're looking for next</li><li>Skills (mark your strongest with *)</li><li>Projects: name, what it does, tools, link</li><li>Internships, roles and clubs</li><li>Achievements and certifications (real ones only)</li><li>Beyond code: hobbies and interests</li><li>Email, LinkedIn and GitHub links</li><li>Do you have a photo? Name it photo.jpg</li></ol></div>
+    <div class="panel no-print">
+      <p class="quick"><b>Short on time?</b> Type your name, tap a few chips, and move on. The blue chips fill the boxes for you, and you can still edit any box by hand.</p>
+      <div class="form" id="meForm">
+        <label class="f">Full name<input type="text" data-me="name" autocomplete="name" placeholder="Priya Raman"></label>
+        <label class="f">What should the site call you?<small>The name on the big hero</small><input type="text" data-me="callme" placeholder="Priya"></label>
+        <label class="f">Degree, department and year<input type="text" data-me="course" placeholder="B.Tech IT, 3rd year"></label>
+        <label class="f">College<input type="text" data-me="college" placeholder="Your college"></label>
+        <label class="f full">In one line, what do you build or love doing?<small>Plain words beat buzzwords</small><input type="text" data-me="oneliner" placeholder="I build small web apps that fix annoying everyday problems"></label>
+        <label class="f">Three words your friends would use for you<input type="text" data-me="words" placeholder="curious, calm, stubborn"></label>
+        <label class="f">What are you looking for next?<input type="text" data-me="looking" placeholder="A summer internship in web development"></label>
+        <label class="f full">Skills<small>Tap the chips below, or type your own separated by commas</small><input type="text" data-me="skills" placeholder="Python*, React*, SQL, Figma, public speaking"></label>
+        <label class="f full">Projects<small>One per line: name, what it does, tools, link (if any)</small><textarea data-me="projects" placeholder="CampusEats - pre-order canteen food to skip the queue - React, Firebase - github.com/priya/campuseats&#10;Mini project: attendance helper using Python and OpenCV"></textarea></label>
+        <label class="f full">Internships, roles and clubs<textarea data-me="experience" placeholder="Web dev intern at ABC Pvt Ltd (June to July 2026)&#10;Design lead, college coding club"></textarea></label>
+        <label class="f full">Achievements and certifications<small>Real ones only. Small ones count.</small><textarea data-me="achieve" placeholder="Finalist, college hackathon 2025&#10;NPTEL: Python for Data Science"></textarea></label>
+        <label class="f full">Beyond code<small>Hobbies, causes, things you could talk about for an hour</small><input type="text" data-me="beyond" placeholder="Carnatic violin, Chennai street food, editing travel reels"></label>
+        <label class="f">Email<input type="email" data-me="email" placeholder="priya@example.com"></label>
+        <label class="f">LinkedIn URL<input type="url" data-me="linkedin" placeholder="linkedin.com/in/priya-raman"></label>
+        <label class="f">GitHub URL<input type="url" data-me="github" placeholder="github.com/priya-raman"></label>
+        <label class="f">Your planned site address<small>Usually your-repo-name.vercel.app</small><input type="text" data-me="url" placeholder="priya-raman.vercel.app"></label>
+        <label class="check full" style="margin-top:4px"><input type="checkbox" data-me="photo"> I'll upload a photo of myself named <code>photo.jpg</code></label>
+      </div>
+      <p class="privacy"><span aria-hidden="true">🔒</span><span>Everything you type stays in this browser. Nothing is sent anywhere until you paste the prompt into Claude yourself.</span></p>
+      <div class="btn-row"><a class="btn blue" href="#s2">Next: spin your DNA</a><button class="btn ghost" type="button" id="clearMe">Clear my answers</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 2 -->
+<section class="step" id="s2" data-act="seen">
+  <div class="wrap">
+    <div class="step-head"><div class="num">2</div><h2>Spin your portfolio DNA</h2><p>Five reels decide your site's world, colours, opening, signature move and voice. Every world is a complete art direction, so every combination works. Lock what you love, re-spin the rest, or step through with the arrows.</p></div>
+    <div class="panel print-only"><p><b>Offline?</b> Use the DNA catalogue at the back of this booklet. Find your World from the last two digits of your roll number, then pick one palette (from that World), one opening, one signature move and one voice. Fill them into the blank Mega-Prompt template in step 3.</p></div>
+    <div class="machine" id="machine">
+      <div class="marquee"><h3>The DNA machine</h3><div class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="reels" id="reels"></div>
+      <div class="lever">
+        <button class="spin" id="spinBtn" type="button">Spin</button>
+        <div class="roll"><label for="rollIn" class="small">Or use your roll number</label><input type="text" id="rollIn" inputmode="numeric" placeholder="e.g. 952723205051" style="border-radius:99px;border:0;padding:11px 14px"><button class="btn small" type="button" id="rollBtn">Use it</button></div>
+      </div>
+      <div class="dna"><span>Your DNA code</span><code id="dnaCode">-</code><span class="combos" id="combos"></span></div>
+    </div>
+    <div class="preview-wrap" id="previewWrap">
+      <div>
+        <div class="stage" id="stage" aria-live="polite"></div>
+        <div class="stage-bar">
+          <button class="btn small" type="button" id="playOp">Play my opening</button>
+          <span class="small muted" id="stageLabel"></span>
+        </div>
+      </div>
+      <div class="brief" id="brief"></div>
+    </div>
+    <p class="muted small" style="margin-top:10px">This is a sketch of your World in your colours and fonts. Claude builds the real, full site from it.</p>
+    <details class="gallery" id="gallery">
+      <summary>See all 36 Worlds side by side (the 12 boldest are first)</summary>
+      <p class="small muted">Tap a World to choose it. Each one is shown in its first palette with your name.</p>
+      <div class="g-grid" id="gGrid"></div>
+    </details>
+  </div>
+</section>
+
+<!-- STEP 3 -->
+<section class="step" id="s3" data-act="seen">
+  <div class="wrap">
+    <div class="step-head"><div class="num">3</div><h2>Copy your Mega-Prompt</h2><p>Your Me-Map and DNA, written as one complete brief. Copy it, paste it into a new Claude chat, send it once, and wait for your file.</p></div>
+    <div class="promptbox print-only"><pre id="blankPrompt"></pre></div>
+    <div class="promptbox no-print">
+      <pre id="megaPrompt"></pre>
+      <div class="pb-actions">
+        <button class="btn pink" type="button" id="copyMega">Copy my prompt</button>
+        <a class="btn ghost" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a>
+        <button class="btn ghost" type="button" id="dlMega">Download as .txt</button>
+      </div>
+    </div>
+    <div class="cols" style="margin-top:16px">
+      <div class="card"><h3>Out of messages?</h3><p class="small">The same prompt works in ChatGPT, Gemini and Google AI Studio. Paste it there and carry on.</p></div>
+      <div class="card"><h3>Got code but no file?</h3><p class="small">Reply: <i>"Give me the complete index.html as a downloadable file."</i> On a laptop you can also paste the code into Notepad and save it as <code>index.html</code>.</p></div>
+      <div class="card"><h3>Got a photo?</h3><p class="small">Name it exactly <code>photo.jpg</code>. You'll upload it next to <code>index.html</code> in step 5.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 4 -->
+<section class="step" id="s4" data-act="seen">
+  <div class="wrap">
+    <div class="step-head"><div class="num">4</div><h2>Make it more you</h2><p>The first version is never the final one. Look at it on your phone, react, then ask for changes. Bundle two or three changes in one message to save your free limit.</p></div>
+    <div class="mini-prompts" id="refinePrompts"></div>
+  </div>
+</section>
+
+<!-- STEP 5 -->
+<section class="step" id="s5" data-act="found">
+  <div class="wrap">
+    <div class="step-head"><div class="num">5</div><h2>Put it on the internet</h2><p>GitHub stores your file. Vercel turns it into a link anyone in the world can open. After this, every change you upload goes live by itself.</p></div>
+    <div class="cols two">
+      <div class="card">
+        <h3>A. Upload to GitHub</h3>
+        <ol class="how">
+          <li>Download your file from Claude. Check it is named exactly <code>index.html</code>, not <code>index (1).html</code>. Rename it if needed.</li>
+          <li>On <a href="https://github.com/new" target="_blank" rel="noopener">github.com/new</a>, name the repository after yourself, like <code>priya-raman</code>. Lowercase and hyphens only: this becomes your web address.</li>
+          <li>Keep it <b>Public</b>. Tick <b>Add a README file</b>. Click <b>Create repository</b>.</li>
+          <li>Click <b>Add file</b>, then <b>Upload files</b>. Drag in <code>index.html</code> (and <code>photo.jpg</code> if you have one).</li>
+          <li>Click <b>Commit changes</b>.</li>
+        </ol>
+        <p class="tip">On a phone and the buttons are missing? Open the Chrome menu and tick <b>Desktop site</b>.</p>
+        <label class="check"><input type="checkbox" data-check="gh-upload"> My file is on GitHub</label>
+      </div>
+      <div class="card">
+        <h3>B. Publish with Vercel</h3>
+        <ol class="how">
+          <li>Open <a href="https://vercel.com/new" target="_blank" rel="noopener">vercel.com/new</a>.</li>
+          <li>Under <b>Import Git Repository</b>, choose GitHub. The first time, click <b>Install</b>, pick <b>Only select repositories</b>, choose your repo and confirm.</li>
+          <li>Click <b>Import</b> next to your repository.</li>
+          <li>Framework preset: <b>Other</b>. Leave every build setting empty. Click <b>Deploy</b>.</li>
+          <li>Wait about 20 seconds. Click your new address, like <code>priya-raman.vercel.app</code>. You're live.</li>
+        </ol>
+        <p class="tip">Want a different address? In your project, open <b>Settings</b>, then <b>Domains</b>, and edit the <code>.vercel.app</code> name if it's free.</p>
+        <label class="check"><input type="checkbox" data-check="vercel-live"> My site is live</label>
+      </div>
+    </div>
+    <div class="cols" style="margin-top:16px">
+      <div class="card"><h3>Test it like a stranger</h3><ol class="how small"><li>Open your link on your phone.</li><li>The opening ends, and Skip works.</li><li>Every button and link works.</li><li>Nothing overlaps or is cut off.</li><li>Your name and email are spelled right.</li></ol></div>
+      <div class="card"><h3>The update loop</h3><p class="small">Ask Claude for a change, download the new <code>index.html</code>, upload it to the same GitHub repo (it replaces the old one), commit. Vercel redeploys in about 30 seconds.</p></div>
+      <div class="card"><h3>GitHub stuck?</h3><p class="small">Emergency route: drag your <code>index.html</code> onto <a href="https://app.netlify.com/drop" target="_blank" rel="noopener">app.netlify.com/drop</a>, then sign in so the site is kept. Move it to Vercel later.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 6 -->
+<section class="step" id="s6" data-act="found">
+  <div class="wrap">
+    <div class="step-head"><div class="num">6</div><h2>Make yourself findable</h2><p>This is digital marketing, applied to the one product you know best: you. Four upgrades, each a few minutes.</p></div>
+    <div class="mini-prompts" id="foundPrompts"></div>
+    <div class="cols two" style="margin-top:16px">
+      <div class="card">
+        <h3>Count your visitors</h3>
+        <ol class="how small">
+          <li>In Vercel, open your project and click the <b>Analytics</b> tab.</li>
+          <li>Click <b>Enable</b> (free on Hobby).</li>
+          <li>Send Claude the "Add analytics" prompt above and upload the new file.</li>
+          <li>Share your link, then watch visits and countries appear.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Get on Google</h3>
+        <ol class="how small">
+          <li>Open <a href="https://search.google.com/search-console" target="_blank" rel="noopener">Google Search Console</a> and choose <b>URL prefix</b>. Paste your full link.</li>
+          <li>Choose the <b>HTML tag</b> method and copy the tag.</li>
+          <li>On GitHub, open <code>index.html</code>, click the pencil, paste the tag right after <code>&lt;head&gt;</code>, commit.</li>
+          <li>Back in Search Console, click <b>Verify</b>, then <b>Request indexing</b>.</li>
+        </ol>
+        <p class="tip">Google takes days, not minutes. Start it today so it's done next week.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 7 -->
+<section class="step" id="s7" data-act="felt">
+  <div class="wrap">
+    <div class="step-head"><div class="num">7</div><h2>Step inside</h2><p>A website doesn't have to be a flat page. With WebXR the same link opens as a 3D space on a laptop, a phone you move around, or a VR headset.</p></div>
+    <div class="cols two">
+      <div class="card">
+        <h3>Try the demos on your phone</h3>
+        <p class="small">Open a link, tap play, then turn around slowly. Your phone becomes a window into the scene.</p>
+        <div class="demo-list" id="demoList"></div>
+      </div>
+      <div class="card">
+        <h3>XR in one breath</h3>
+        <table class="tbl small">
+          <tr><th>AR</th><td>Digital things added to the real world. Filters, IKEA-style furniture previews.</td></tr>
+          <tr><th>VR</th><td>You're fully inside a digital world. The headset replaces what you see.</td></tr>
+          <tr><th>MR</th><td>Digital things that understand your room: a ball that bounces off your real table.</td></tr>
+          <tr><th>XR</th><td>The umbrella word for all three.</td></tr>
+          <tr><th>WebXR</th><td>XR that runs in a web browser. No app store, just a link.</td></tr>
+        </table>
+      </div>
+    </div>
+    <h3 style="margin-top:26px">Add a secret 3D room to your portfolio</h3>
+    <div class="mini-prompts" id="feltPrompts"></div>
+  </div>
+</section>
+
+<!-- STEP 8 -->
+<section class="step" id="s8" data-act="felt">
+  <div class="wrap">
+    <div class="step-head"><div class="num">8</div><h2>Show it off</h2><p>Your link, in front of everyone. A few will go on the big screen.</p></div>
+    <div class="cols two">
+      <div class="card" id="showcaseCard"></div>
+      <div class="card">
+        <h3>Your next 7 days</h3>
+        <ol class="how small">
+          <li>Post your launch on LinkedIn using the prompt from step 6.</li>
+          <li>Add your link to your LinkedIn Featured section and resume header.</li>
+          <li>Make one improvement and redeploy.</li>
+          <li>Add a real project write-up: problem, what you built, what you learned.</li>
+          <li>Ask two friends to test it on their phones. Fix what they found.</li>
+          <li>Check Vercel Analytics. Where did visitors come from?</li>
+          <li>Check Search Console. Are you on Google yet?</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRINT-ONLY: full theme catalogue for the offline backup -->
+<section class="print-only pagebreak wrap" id="deck">
+  <h2>Backup: the DNA catalogue</h2>
+  <p>No internet? Pick one option from each list below (or use your roll number: World = last two digits of your roll number, looked up in the table). Write your choices into the blank Mega-Prompt template in step 3.</p>
+  <div id="deckBody"></div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-sign"><span class="mark" aria-hidden="true">BAS</span><div><b style="font-size:1.1rem">Designed and built by Bettina Anne Sam</b><div id="footHost" class="small"></div></div></div>
+    <p>This page saves your progress in this browser only. To start over, clear your answers in step 1.</p>
+    <button class="btn ghost small no-print" type="button" onclick="window.print()">Print or save the offline booklet</button>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ============ Settings for the presenter: edit these ============ */
+const CONFIG = {
+  host: "Bettina Anne Sam",
+  college: "St. Xavier's College (Autonomous), Palayamkottai, Tirunelveli",
+  collegeShort: "St. Xavier's College, Palayamkottai",
+  hostPortfolio: "https://bettina-portfolio.netlify.app/",
+  showcaseUrl: "",          // e.g. a Google Form link for submitting live links
+  showcaseNote: "Paste your live link in the class WhatsApp group.",
+  demos: [                  // immersive demos for step 7
+    { name: "Hope of Life: 17 Seeds", url: "" },
+    { name: "The Birth of Hope", url: "" },
+    { name: "LabLens: 3D and AR learning", url: "" }
+  ]
+};
+
+/* ============ The DNA: every World is a complete art direction ============ */
+const WORLDS = [
+{n:"Cyberpunk HUD", hot:1, v:"Neon city at midnight. Your site is a heads-up display.",
+  map:"Hero = a HUD boot screen with your name in neon over a rain-soaked city skyline. About = an ID scan card ('identity verified'). Skills = augment modules you can hover. Projects = mission contracts with a status word (completed, live, in progress). Journey = a glowing data trail. Contact = a 'Jack in' terminal button.",
+  look:"Clipped, angled corners (clip-path), corner brackets around panels, neon glow on headings, a faint scanline overlay, a city skyline silhouette in SVG with lit windows, a short chromatic split on the hero name. Body text stays calm and readable on solid dark panels.",
+  f:["Orbitron","Rajdhani"],
+  p:[["Night City","#0a0614","#140b26","#eae6ff","#ff2a6d","#05d9e8"],["Acid Rain","#05110c","#0b1f17","#e4ffe9","#39ff14","#f9f871"],["Chrome Dusk","#120a1f","#1d1233","#fdf1ff","#ffb800","#b967ff"]]},
+{n:"Synthwave Sunset", hot:1, v:"Drive into a striped sunset over a glowing neon grid.",
+  map:"Hero = a striped retro sun setting over a perspective neon grid, your name in chrome letters. About = a cassette inlay card. Skills = an equaliser where each bar is a skill name. Projects = tracks on a mixtape (Side A, Side B). Journey = mile markers along a highway. Contact = 'Rewind and play again'.",
+  look:"A perspective grid floor drawn with CSS transforms, a sun with horizontal stripe cut-outs, chrome gradient text with a soft glow, palm or mountain silhouettes, cassette and VHS details. Motion stays slow and dreamy.",
+  f:["Audiowide","Outfit"],
+  p:[["Outrun","#14002a","#24003f","#ffe9fb","#ff2fa0","#ffcc33"],["Miami Teal","#05122b","#0c1f45","#e9fbff","#00f0ff","#ff6ec7"],["Golden Hour","#2a0f1f","#3d1630","#fff3e0","#ff8a3d","#ffd23f"]]},
+{n:"Y2K Chrome", hot:1, v:"Liquid chrome letters, bubble stickers and pure 2000s energy.",
+  map:"Hero = your name in liquid-chrome letters floating over soft iridescent blobs, with sparkles. About = a sticker-covered flip-phone screen. Skills = glossy pill buttons. Projects = CD-ROM jewel cases that open. Journey = a loading bar with milestones. Contact = a shiny 'send a message' button.",
+  look:"Iridescent blurred blobs, chrome gradient text with a thin outline, glossy pill buttons with highlights, sparkle stars, bubbly rounded shapes, holographic stickers. Text always sits on solid or frosted panels so it stays readable.",
+  f:["Rubik Mono One","Outfit"],
+  p:[["Ice Chrome","#e9ecff","#ffffff","#141432","#7b5cff","#18d6ff"],["Bubblegum","#ffe3f4","#ffffff","#2a0f2a","#ff3fa4","#8a5cff"],["Midnight Chrome","#0d0e1f","#1a1c33","#eef0ff","#b8c4ff","#ff7ad9"]]},
+{n:"Anime Title Card", hot:1, v:"Every section is a new episode. You're the main character.",
+  map:"Hero = an anime title card: speed lines, your name huge, 'Episode 01: The Beginning' on a slanted band. About = a character profile card with a round seal stamp of your initials. Skills = special moves. Projects = episodes, each with a 'next episode' preview line. Journey = story arcs. Contact = a 'To be continued...' card.",
+  look:"Radial speed lines, bold slanted bands, vertical side text, a round red seal stamp with your initials, hard offset shadows on headings, panel-style cards. Speed lines are decoration only and stay subtle behind text.",
+  f:["Dela Gothic One","M PLUS Rounded 1c"],
+  p:[["Shonen","#fff8e7","#ffffff","#121212","#ff3b30","#1e4bd2"],["Twilight Arc","#1b1035","#2a1a4d","#fff4fb","#ff5fa2","#ffd447"],["Sakura","#fff0f4","#ffffff","#2b1420","#e8336e","#3a7d5c"]]},
+{n:"Character Select", hot:1, v:"Choose your fighter. Player 1 is you.",
+  map:"Hero = a fighting-game character select screen: your big portrait tile, your name, 'PLAYER 1' and a flashing 'READY!'. About = the fighter bio. Skills = a special moves list with button combos (words, never fake numbers). Projects = stages to select. Journey = a tournament bracket. Contact = 'Press to challenge'.",
+  look:"Diagonal split backgrounds, a grid of character tiles with yours highlighted, bold italic uppercase type, arcade button combos like down, forward + P, a 'VS' flash. No percentage bars.",
+  f:["Bungee","Chakra Petch"],
+  p:[["Arena","#0b0f2a","#16204d","#f4f6ff","#ff3d3d","#ffd400"],["Neon Dojo","#0a0a0a","#1a1a1a","#f2f2f2","#00ffa3","#ff2fd6"],["Sunset Brawl","#2b0b1a","#45122b","#fff1e8","#ff7a00","#2ee6ff"]]},
+{n:"Glitch Signal", hot:1, v:"A transmission breaking through the static: glitch art, under control.",
+  map:"Hero = your name with an RGB-split glitch and a 'SIGNAL FOUND' tag, like a VHS recording. About = a decoded transmission. Skills = frequency channels. Projects = intercepted files. Journey = a signal log with timestamps. Contact = a 'Transmit' button.",
+  look:"Chromatic aberration on headings only, scanlines, displaced slice bars, a REC timestamp and channel number in the corners, noise texture. Glitches are short bursts that stop; use the glitch font only for the hero name and section titles, everything else stays clean.",
+  f:["Rubik Glitch","JetBrains Mono"],
+  p:[["Dead Channel","#0b0b0f","#17171f","#f0f0f5","#ff0055","#00e5ff"],["VHS","#1a1033","#271a47","#fff7e0","#ffe600","#ff4fd8"],["Signal White","#f2f2ee","#ffffff","#111111","#ff2b2b","#2b5cff"]]},
+{n:"Orbit System", hot:1, v:"You're the star. Your projects are planets in orbit around you.",
+  map:"Hero = a solar system: your name beside a glowing star, projects as planets on orbit rings. About = the star's profile. Skills = moons. Projects = planets you tap to fly to their detail card. Journey = a voyage log. Contact = 'Send a signal' beacon.",
+  look:"A CSS starfield, thin elliptical orbit rings, a glowing star, planets slowly orbiting (paused for reduced motion), info cards that slide in. On mobile the orbits turn into a vertical voyage.",
+  f:["Michroma","Exo 2"],
+  p:[["Deep Space","#050816","#0d1330","#e8ecff","#ffb627","#6c8cff"],["Nebula","#120623","#1f0d3a","#f6eaff","#ff5ea8","#4be3ff"],["Eclipse","#000000","#121212","#f5f5f5","#ff6a00","#ffffff"]]},
+{n:"Graffiti Wall", hot:1, v:"Your name, sprayed big on a city wall.",
+  map:"Hero = your name as a spray-painted tag with drips on a wall, plus a 'HELLO my name is' sticker. About = a pasted-up poster. Skills = stickers slapped on a lamp post. Projects = murals along the wall. Journey = dated tags. Contact = a 'hit me up' sticker.",
+  look:"A tiled or brick wall texture in CSS, spray drips in SVG, stickers and tape at slight angles, marker underlines. Paragraphs sit on solid poster panels so they stay readable.",
+  f:["Permanent Marker","Rubik"],
+  p:[["Night Wall","#1c1c1e","#2a2a2d","#f4f4f0","#ff3ea5","#ffe600"],["Red Brick","#5a2219","#6d2b20","#fff3e3","#00e0c6","#ffd400"],["Concrete","#cfcfc8","#ecece6","#161616","#ff4a1c","#3b5bff"]]},
+{n:"Festival Lineup", hot:1, v:"You're headlining. Your skills are the lineup.",
+  map:"Hero = a music festival poster with your name as the headliner. About = the artist bio. Skills = the lineup, big to small. Projects = stages (Main Stage, Tent, Late Night). Journey = past tour dates. Contact = an 'All access' pass to get in touch.",
+  look:"Huge condensed uppercase type stacked down the page, gradient stage lights, wristband and ticket details, dates and venues in small spaced caps, bold blocks of colour.",
+  f:["Anton","Inter Tight"],
+  p:[["Main Stage","#1a0b3d","#2a1660","#fff7ec","#ff5c39","#ffd23f"],["Daylight Fest","#ffe9d6","#fff6ee","#1d1030","#ff3d7f","#2b59ff"],["Rave","#000000","#121212","#f8f8f8","#c6ff00","#ff00e5"]]},
+{n:"Holo Trading Card", hot:1, v:"A rare holographic collectible card. Pull: you.",
+  map:"Hero = a giant holographic card of you that tilts toward the mouse or phone. About = the card's flavour text. Skills = ability cards. Projects = a binder of collectible cards. Journey = the set list (Series 1, 2, 3). Contact = 'Trade with me'.",
+  look:"Card frames with rounded corners, a rainbow foil border, a shine that follows the pointer, rarity stars, a type line, serial numbers. Text never sits directly on the shimmer.",
+  f:["Righteous","Nunito"],
+  p:[["Holo Rare","#0f1033","#1b1d52","#f4f5ff","#ffcc00","#7cf7ff"],["Gold Foil","#1e1608","#2e220d","#fff8e6","#ffc83d","#ff7b54"],["Pastel Holo","#eef0ff","#ffffff","#1c1840","#7a5cff","#ff7ac6"]]},
+{n:"Neon Night", hot:1, v:"A glowing neon sign, buzzing on a dark street.",
+  map:"Hero = your name as a neon sign that flickers on once. About = a lit shop window. Skills = small neon signs. Projects = shop fronts along the street. Journey = street addresses in order. Contact = a glowing 'OPEN' sign.",
+  look:"Neon tube glow with layered text-shadow, a single flicker on load, dark tiled walls, mounting cables, soft reflections. Body text on dark panels, never glowing.",
+  f:["Tilt Neon","Manrope"],
+  p:[["Tokyo Alley","#0b0a12","#16141f","#f2efff","#ff3fd8","#36f1ff"],["Diner","#140707","#221010","#fff1e8","#ff3b3b","#ffd166"],["Lime Lounge","#071210","#0f1f1b","#eafff7","#a6ff4d","#ff7ad9"]]},
+{n:"Bento OS", hot:1, v:"Sleek tiles like the home screen of the future.",
+  map:"Hero = a bento grid of tiles: a big name tile, your initials, a live clock, a 'now building' tile and a say-hi tile. About = a tile that expands. Skills = icon tiles. Projects = large preview tiles that open. Journey = a timeline widget. Contact = a command palette (press Ctrl or Cmd + K).",
+  look:"Rounded tiles of different sizes, soft depth, a frosted glass header, a command palette, small hover interactions. Very clean and product-grade.",
+  f:["Space Grotesk","Inter"],
+  p:[["Graphite","#0e0f13","#1a1c23","#f3f4f8","#7c5cff","#2ee6a6"],["Cloud","#eef0f4","#ffffff","#121420","#ff5a1f","#2e6bff"],["Matcha","#e6ede2","#f6f9f3","#1b2a1c","#3f7d3a","#e8a23d"]]},
+{n:"Arcade Cabinet", v:"Press start. You're the game.",
+  map:"Hero = an attract screen with your name as the game title and 'PRESS START'. About = a player-select card. Skills = a high-score table (words, not fake numbers). Projects = levels 1-1, 1-2, 1-3 as stage cards. Journey = a world-map progression. Contact = a 'CONTINUE?' screen.",
+  look:"Subtle CRT scanlines, pixel borders, blinking cursor, chunky buttons. Pixel font for headings only; body text in a readable mono.",
+  f:["Press Start 2P","Space Mono"],
+  p:[["Cabinet","#0d0b1a","#1a1630","#f4f1ff","#ff4f79","#ffd23f"],["Green Phosphor","#06120a","#0c1f12","#c8ffd4","#3cff7a","#ffe066"],["Sunset Cabinet","#2b1338","#3a1c4a","#fff1e6","#ff8c42","#3ee0c5"]]},
+{n:"Terminal", v:"whoami. A command line that answers back.",
+  map:"Hero = a terminal that types 'whoami' and prints your name. About = 'cat about.md'. Skills = 'ls skills/'. Projects = 'git log' style entries. Journey = 'history'. Contact = 'mail hello'. Visitors can type help, about, projects or contact, OR click normal buttons: both must work.",
+  look:"Prompt lines, blinking cursor, ASCII dividers, comfortable line height, plus a normal clickable menu for non-technical visitors.",
+  f:["JetBrains Mono","JetBrains Mono"],
+  p:[["Phosphor","#0a0f0a","#0f170f","#d7ffd9","#39ff88","#ffd166"],["Amber","#120c02","#1b1306","#ffe7c2","#ffb000","#ff6b35"],["Paper Terminal","#f7f5ef","#ffffff","#1f2328","#cf222e","#0969da"]]},
+{n:"Comic Book", v:"An origin story in panels and speech bubbles.",
+  map:"Hero = a splash page with your name as the comic's title logo. About = your origin story in three panels. Skills = superpowers with sound-effect bursts. Projects = issue covers (#1, #2, #3). Journey = a panel sequence. Contact = a speech bubble.",
+  look:"Thick black panel borders, halftone dots, speech and thought bubbles, angled panels, action lines. Panels stack vertically on mobile.",
+  f:["Bangers","Comic Neue"],
+  p:[["Golden Age","#fff6dc","#ffffff","#111111","#e23b2e","#2a5bd7"],["Manga Ink","#fafafa","#ffffff","#0d0d0d","#ff2e63","#7a7a7a"],["Pop Art","#ffe14d","#ffffff","#111111","#ff3e9a","#1a8fd6"]]},
+{n:"Retro OS Desktop", v:"Your site is a 90s computer: windows open, drag and close.",
+  map:"Hero = a desktop with icons and a welcome window. About = about_me.txt open in a notepad window. Skills = a Control Panel. Projects = folder icons that open project windows. Journey = a system log. Contact = a mail app window. A taskbar with a live clock along the bottom.",
+  look:"Bevelled 3D borders, title bars with minimise, maximise and close buttons, pixel icons drawn in CSS or inline SVG, a patterned desktop. On mobile, windows become full-width stacked cards like an app switcher.",
+  f:["VT323","IBM Plex Mono"],
+  p:[["Teal Desktop","#008080","#c0c0c0","#111111","#000080","#ffffff"],["Platinum","#d9d9d9","#f2f2f2","#141414","#3355cc","#e8a33d"],["After Hours","#1c1f3a","#2a2e52","#f0ede6","#ff6f59","#7fd1b9"]]},
+{n:"Mission Control", v:"Launch sequence initiated. Your missions, logged.",
+  map:"Hero = a launch screen with a T-minus countdown and a mission patch with your initials. About = astronaut profile. Skills = system status panels marked GO. Projects = mission logs (Mission 01, 02...). Journey = the launch timeline. Contact = 'Open comms channel'.",
+  look:"Telemetry grids, coordinate labels, thin technical lines, status lights, data readouts, a mission patch drawn in SVG.",
+  f:["Chakra Petch","IBM Plex Mono"],
+  p:[["Launch Day","#f2efe8","#ffffff","#141414","#e2361c","#0b3d91"],["Deep Space","#05070d","#0d1220","#e6ecff","#ff7a1a","#58d1ff"],["Lunar","#d9d7d1","#ecebe7","#1f1f1f","#3b5bdb","#c84f0a"]]},
+{n:"Pixel Adventure", v:"An overworld map where your projects are places to visit.",
+  map:"Hero = a title screen and an overworld map. About = a character dialogue box. Skills = inventory items. Projects = map locations (towns, castles) the visitor walks to. Journey = the path between them. Contact = a save point.",
+  look:"Pixel tiles drawn with CSS or SVG, dialogue boxes, 8-bit borders, a little character that walks along the path as you scroll. Body text in a readable font.",
+  f:["Pixelify Sans","Nunito"],
+  p:[["Forest","#1e3b2f","#264d3b","#f1f7ea","#ffd166","#ff8fa3"],["Dungeon","#15121c","#211c2b","#f0e9ff","#ff9f1c","#2ec4b6"],["Pocket Green","#c4cfa1","#d5deb4","#1f2a14","#3c4a1f","#6b7550"]]},
+{n:"Neo-Brutalist", v:"Loud, raw and confident: thick borders, hard shadows.",
+  map:"Hero = your name giant inside a hard-edged box with a sticker about what you're looking for. About = a bordered block. Skills = chunky tags. Projects = cards with thick borders and hard offset shadows. Journey = a plain table. Contact = one huge button.",
+  look:"3px black borders, hard offset shadows, a raw visible grid, oversized type, playful hover shifts.",
+  f:["Space Grotesk","Space Mono"],
+  p:[["Acid","#f4f4ef","#ffffff","#000000","#c3ff00","#ff5ac8"],["Tangerine","#fff1e0","#ffffff","#000000","#ff6b00","#4d7cff"],["Paper Brutal","#efe9dd","#faf6ee","#111111","#ff3c38","#2ec4b6"]]},
+{n:"Vinyl Record", v:"Your work as an album: tracklist, liner notes, side B.",
+  map:"Hero = an album cover: your name is the artist, your tagline the album title, with a record sliding out. About = liner notes. Skills = credits and instruments. Projects = the tracklist (Track 01...), each opening a track card. Journey = a discography by year. Contact = a 'book me' tour poster.",
+  look:"Circles and grooves in CSS radial gradients, sleeve textures, Side A and Side B, track durations for flavour.",
+  f:["Bebas Neue","Fraunces"],
+  p:[["70s Groove","#f3e3c3","#fbf1dc","#2a1b12","#c24a17","#2f7a6b"],["Late-Night Jazz","#0f1b2d","#16263f","#f1e9da","#e0a526","#58a4b0"],["Indie Pastel","#f6eef4","#ffffff","#2a2233","#c93f6c","#3f8a60"]]},
+{n:"Film Festival", v:"Now showing: you. Title sequence, posters, credits.",
+  map:"Hero = an opening title sequence with your name as the film's title. About = the director's statement. Skills = crew credits. Projects = film posters with one-line loglines. Journey = a festival timeline (real achievements only). Contact = 'Now showing: get tickets'.",
+  look:"Letterbox bars, subtle film grain, credit-roll typography, a poster grid, ticket stubs.",
+  f:["Anton","Instrument Serif"],
+  p:[["Noir","#0e0e0e","#181818","#f0ece4","#d7263d","#c9b27c"],["Technicolor","#fdf0d5","#fffaf0","#1d1d1b","#b3101c","#0e6ba8"],["Festival Gold","#14110f","#1e1a17","#f3ead8","#d4af37","#6fa3a3"]]},
+{n:"Magazine Cover", v:"You're the cover story of this month's issue.",
+  map:"Hero = a magazine cover with you as the cover star, an issue number and cover lines. About = the editor's letter. Skills = 'The Toolkit' feature. Projects = feature spreads with pull quotes. Journey = 'The Timeline' spread. Contact = a subscription card.",
+  look:"A huge masthead behind your photo or monogram, cover lines, pull quotes, page numbers, generous grids. Spreads become stacked pages on mobile.",
+  f:["DM Serif Display","Outfit"],
+  p:[["Monochrome Red","#f5f2ed","#ffffff","#111111","#d10600","#111111"],["Spring Issue","#fbefe8","#fffaf6","#2a1f1d","#c85a43","#5f7f6f"],["Yellow Issue","#ffd60a","#fff6c2","#111111","#111111","#c1121f"]]},
+{n:"Boarding Pass", v:"Your career as a journey: from where you are to where you're flying.",
+  map:"Hero = a boarding pass: passenger is you, from 'Today' to your dream role, with gate and seat. About = passenger profile. Skills = baggage tags. Projects = destination cards with passport stamps. Journey = a flight route with stops. Contact = the 'final call' gate desk.",
+  look:"Perforated tear lines, barcodes drawn in CSS, airport codes, dashed route lines, slightly rotated stamps.",
+  f:["Archivo Black","Space Mono"],
+  p:[["Cloud Day","#eef1f5","#ffffff","#0b1f3a","#e4572e","#2f6db5"],["Night Flight","#0c1424","#152238","#eef2f7","#ffb547","#5fb3ff"],["Tropical","#fff4e6","#ffffff","#1d2b2a","#e85a3a","#14918a"]]},
+{n:"Metro Map", v:"Your life as a transit map: lines, stations, interchanges.",
+  map:"Hero = a transit map where your name is the central interchange. About = a station information board. Skills = coloured lines, one per skill area. Projects = stations with platform signs. Journey = your line from 'School' to 'Next stop'. Contact = the information desk.",
+  look:"Thick coloured lines at 45 degree angles in SVG, round station dots, signage typography, line badges. On mobile the map becomes one vertical line with stations.",
+  f:["Barlow Condensed","Barlow"],
+  p:[["Day Map","#f7f7f2","#ffffff","#1a1a1a","#e1251b","#0072bc"],["Night Service","#101418","#1a2027","#f2f4f5","#ffcd00","#00a3e0"],["Monsoon Line","#eaf2ef","#ffffff","#14302b","#e86a33","#2a9d8f"]]},
+{n:"RPG Character Sheet", v:"Choose your character: class, abilities, quests completed.",
+  map:"Hero = a character card with a class like 'Full-stack Ranger' and your year as the level. About = backstory. Skills = abilities with short descriptions (describe them, never score them). Projects = completed quests with the reward being what you learned. Journey = a quest log. Contact = 'Join my party'.",
+  look:"Parchment or card frames, ornamental dividers, SVG icon badges, an inventory grid.",
+  f:["Cinzel","Lora"],
+  p:[["Parchment","#efe3c8","#f7eed9","#2a1e12","#8b1e1e","#2e5a3a"],["Dungeon","#15131a","#1f1c26","#ece3d0","#d4a017","#7fb069"],["Frost Realm","#e8eef3","#f7fafc","#1b2733","#3b6ea5","#a83f61"]]},
+{n:"Detective Case File", v:"Case #001: who is this person? Follow the evidence.",
+  map:"Hero = a case file: 'Case #001: Who is [Name]?'. About = the profile. Skills = evidence tags. Projects = pinned evidence cards connected by red string drawn in SVG. Journey = a timeline of events. Contact = 'Report a lead'.",
+  look:"Cork texture, push pins, index cards, red string, typewritten labels, a 'CLASSIFIED' stamp. On mobile it becomes a stacked case file.",
+  f:["Patrick Hand","Courier Prime"],
+  p:[["Cork and String","#c89f6d","#f8f3e6","#1e1a16","#b3101c","#1d3557"],["Whiteboard","#f3f4f1","#ffffff","#1c2230","#c62828","#1d70b8"],["Noir Files","#16171a","#202227","#eae6dd","#e63946","#a8dadc"]]},
+{n:"Riso Zine", v:"A photocopied, cut-and-paste zine about you.",
+  map:"Hero = a zine cover with your name in cut-out letters. About = the intro page. Skills = a sticker collage. Projects = photocopied spreads. Journey = a hand-drawn timeline. Contact = the back cover: 'find me'.",
+  look:"Two-colour risograph overprint, slight misregistration offsets, torn paper edges, cut-out letters, xerox grain, still easy to read.",
+  f:["Rubik Mono One","Space Grotesk"],
+  p:[["Pink and Blue","#f7f3ea","#ffffff","#1a1a2e","#e0368f","#0078bf"],["Xerox","#ededed","#f8f8f8","#0d0d0d","#0d0d0d","#e0281d"],["Highlighter","#fffbe6","#ffffff","#141414","#00894a","#e6c800"]]},
+{n:"Blueprint", v:"Engineered with precision: you, as a technical drawing.",
+  map:"Hero = the title block of an engineering drawing (Drawn by, Scale 1:1, Revision). About = specification notes. Skills = a bill of materials. Projects = technical drawings with dimension lines and callouts. Journey = a revision history table. Contact = a 'request for quote' block.",
+  look:"Grid background, dimension arrows, numbered callout circles, hatching, annotation text. Technical but clean.",
+  f:["Archivo","IBM Plex Mono"],
+  p:[["Classic Blueprint","#123a7a","#16458f","#eaf2ff","#ffd166","#9ad1ff"],["Drafting Paper","#f1f0ea","#fbfaf6","#1d2433","#2d5be3","#d04a24"],["Laser Cut","#121212","#1b1b1b","#ededed","#ff6a00","#7ee081"]]},
+{n:"Swiss Poster", v:"Strict grid, giant type, one bold colour. Pure design.",
+  map:"Hero = a typographic poster with your name huge on a strict grid. About = a numbered paragraph. Skills = an index list. Projects = numbered entries with big numerals. Journey = a year column. Contact = a bold footer block.",
+  look:"A strict 12-column grid, flush-left type, big numerals, one strong accent colour, lots of empty space, no decoration at all.",
+  f:["Archivo Black","Public Sans"],
+  p:[["Swiss Red","#f2f0eb","#ffffff","#111111","#d70511","#111111"],["Bauhaus","#f4efe1","#ffffff","#121212","#d62828","#1d4e89"],["Concrete","#d7d7d2","#e8e8e4","#111111","#d94f00","#2b2b2b"]]},
+{n:"Year in Review Story", v:"Your highlights as bold, swipeable story cards.",
+  map:"Hero = an intro card: 'Your year with [Name]'. About, Skills, Projects and Journey = full-screen story cards, each with one big true fact. Contact = a final 'share' card.",
+  look:"Bold duotone colour blocks, giant numbers (real ones only), shapes and stickers, scroll-snap cards that swipe on mobile.",
+  f:["Unbounded","Sora"],
+  p:[["Electric","#1c1cf0","#2a2aff","#ffffff","#d4ff3a","#ff8fc8"],["Candy","#ffe3ec","#ffffff","#2b0f1e","#d81b70","#127a72"],["Ink and Lime","#101010","#1a1a1a","#f5f5f5","#c6ff00","#ff5c39"]]},
+{n:"Newspaper Front Page", v:"Breaking news: you. Masthead, headlines and columns.",
+  map:"Hero = a masthead with your name as the paper's title, plus the lead headline. About = the front-page story with a byline and drop cap. Skills = a market report table. Projects = feature articles. Journey = dated archive briefs. Contact = a classified ad.",
+  look:"Column rules, dateline, small caps, a halftone filter on the photo, multi-column on desktop and a single readable column on mobile.",
+  f:["Playfair Display","Libre Baskerville"],
+  p:[["Morning Edition","#f4efe4","#fbf8f1","#151515","#b3261e","#1f3a5f"],["Sepia Archive","#e9dcc3","#f3ead8","#2b2118","#8a3b12","#4a5d23"],["Evening Edition","#141414","#1e1e1e","#ece6da","#e8c547","#d0533d"]]},
+{n:"Museum Exhibit", v:"The permanent collection of your work, with placards.",
+  map:"Hero = an exhibition banner: 'The [Name] Collection'. About = a curator's note. Skills = artefact cases with labels. Projects = exhibits with museum placards (title, year, medium = tools). Journey = gallery rooms in date order. Contact = the visitor desk.",
+  look:"Generous whitespace, numbered placards in small caps, thin rules, framed images, a gallery-wall layout.",
+  f:["Cormorant Garamond","Work Sans"],
+  p:[["White Cube","#f6f4ef","#ffffff","#1b1b1b","#9a3b2d","#566650"],["Charcoal Hall","#1c1b19","#262421","#efe9df","#c9a227","#8fb3a5"],["Terracotta Wing","#efe2d3","#f8f0e6","#2d1f17","#a84a24","#2f5d62"]]},
+{n:"Chat Conversation", v:"Visitors ask, you answer: the portfolio is a chat.",
+  map:"Hero = a chat header with your name and 'online'. About, Skills, Projects and Journey = the visitor's questions as bubbles and your answers appearing. Quick-reply chips jump between topics. Contact = a message box that opens email.",
+  look:"Message bubbles, typing dots, timestamps, read ticks, quick-reply chips. Answers appear quickly and there is a 'show everything' option so nobody waits.",
+  f:["Fredoka","Nunito"],
+  p:[["Leaf","#e9efe6","#ffffff","#17211b","#1a8a4a","#2b6cb0"],["Ink and Coral","#121417","#1d2126","#eef0f2","#ff7a59","#4fd1c5"],["Daylight Blue","#eef3f8","#ffffff","#14213d","#2563eb","#d97706"]]},
+{n:"Field Journal", v:"Notes from an explorer: sketches, specimens, discoveries.",
+  map:"Hero = a journal cover: 'Field Notes of [Name]'. About = the first dated entry. Skills = pressed specimens with labels. Projects = expedition entries with sketches. Journey = a route map with dated notes. Contact = 'Send a letter'.",
+  look:"CSS paper texture, handwritten annotations, tape strips, hand-drawn SVG underlines and arrows, polaroid-style images, slight rotations. Body text stays in the readable serif.",
+  f:["Caveat","EB Garamond"],
+  p:[["Kraft","#e8dcc4","#f4ecdb","#2b2419","#9a4a25","#3f6b3a"],["Botanical","#eef0e2","#f9faf1","#1f2a1c","#4f7a28","#b84d27"],["Ocean Log","#e6eef0","#f5f9fa","#13262f","#1f6f8b","#b97800"]]},
+{n:"Postcards and Stamps", v:"Greetings from you: postcards from every place you've been.",
+  map:"Hero = a postcard: 'Greetings from [Name]'. About = the handwritten back of the postcard. Skills = a stamp collection. Projects = postcards from each project. Journey = dated postmarks. Contact = the address side: 'write back'.",
+  look:"Deckled edges, perforated stamps in CSS, postmarks, airmail stripes, slight rotations.",
+  f:["Special Elite","Libre Franklin"],
+  p:[["Vintage Postal","#f1e6d0","#fbf5e8","#2b2520","#b0352a","#1f5f8b"],["Riviera","#e9f4f7","#ffffff","#15303a","#e0603a","#1f8a80"],["Monsoon","#1d2a2a","#263636","#eef3ee","#f2c14e","#7bc8a4"]]},
+{n:"Recipe Book", v:"The recipe for you: ingredients, method, serving suggestions.",
+  map:"Hero = a cookbook cover: 'The Recipe for [Name]'. About = a chef's note. Skills = an ingredients list ('a generous cup of Python'). Projects = recipe cards (prep time, ingredients = tools, method = what you did). Journey = kitchen history. Contact = 'Place an order'.",
+  look:"Recipe-card borders, a subtle tile or gingham pattern, handwritten margin notes, numbered method steps.",
+  f:["Fraunces","Karla"],
+  p:[["Grandma's Kitchen","#fbf3e4","#ffffff","#2d241c","#b83d26","#4f7232"],["Spice Market","#2a160f","#3a2016","#f6e7d2","#e9a03b","#e0607a"],["Fresh Mint","#eaf6f0","#ffffff","#17302a","#1f7f74","#d4572f"]]}
+];
+
+const OPENINGS = [
+ ["Typewriter","Your name types itself letter by letter with a blinking cursor, then the page slides in."],
+ ["Shutter split","Two halves of the screen slide apart like shutters to reveal your name."],
+ ["0 to 100 counter","A counter runs from 0 to 100 in your World's style, then wipes away."],
+ ["Rubber stamp","Your name lands like a rubber stamp with a tiny shake."],
+ ["Letter rise","Each letter of your name rises up, one after another."],
+ ["Colour circle","A circle of your accent colour grows from the centre and reveals the page."],
+ ["Card deal","Three cards with your three words are dealt, then flip to reveal your name."],
+ ["Three-word flash","Your three words flash quickly, then your name lands."],
+ ["Line sketch","An SVG line draws your initials, then fills in with colour."],
+ ["Zoom in","Your name starts tiny and zooms to full size as the background fades in."],
+ ["Boot sequence","A quick three-line loading log in your World's style, then the page appears."],
+ ["Curtain reveal","A curtain or page (styled to your World) peels away to reveal the hero."]
+];
+
+const SIGNATURES = [
+ ["Hidden easter egg","A secret (the Konami code, or clicking your logo five times) unlocks a surprise that fits your World."],
+ ["Draggable stickers","Four to six stickers of your interests that visitors can drag around the hero."],
+ ["World cursor trail","On desktop, a subtle cursor trail in your World's style. Off on touch screens."],
+ ["Time-aware greeting","Greets each visitor by time of day, in your voice."],
+ ["'Currently' ticker","A small live line: currently learning, building, reading."],
+ ["Themed light switch","A dark and light toggle that is a World object: a lamp, a power button, day and night."],
+ ["Scroll traveller","Something travels as you scroll (a train, plane, rocket or character) along a progress path."],
+ ["Random fact button","A button that reveals a random true fun fact about you."],
+ ["Project filter","Filter projects by tag, with filters styled as World objects (tickets, stamps, tabs)."],
+ ["Achievement toasts","A small 'achievement unlocked' message when the visitor reaches a new section. Maximum four, easy to dismiss."],
+ ["Tilt cards","Project cards tilt gently in 3D following the mouse. Off on touch and for reduced motion."],
+ ["Copy-email moment","Clicking your email copies it and shows a confirmation styled to your World."],
+ ["Keyboard shortcuts","Press ? to see shortcuts: A for about, P for projects, C for contact."],
+ ["Recruiter mode","A toggle that turns the site into a clean, printable one-page summary for busy recruiters."],
+ ["30-second tour","A 'take the tour' button that glides through each section with short captions."],
+ ["Tiny sound design","Small UI sounds made with the Web Audio API (no audio files). Off by default, with a clear toggle."]
+];
+
+const VOICES = [
+ ["Warm and friendly","Write like you're welcoming a guest: kind, simple, inviting."],
+ ["Witty and playful","Light humour and clever word play, never at the cost of clarity."],
+ ["Bold and confident","Short, punchy sentences. State what I do plainly, no hedging."],
+ ["Calm and minimal","Few words, lots of space. Quiet confidence."],
+ ["Curious and nerdy","Enthusiastic about how things work. Specific details, a little geeky."],
+ ["Storyteller","Every section is a small story with a beginning and an outcome."],
+ ["Crisp professional","Clear, precise, recruiter-friendly. Results and tools first."],
+ ["Thoughtful","Reflective and sincere. Why I build, not only what."]
+];
+
+const REELS = [
+ {key:"w", label:"World", list:WORLDS, cls:"world"},
+ {key:"p", label:"Palette", list:null},
+ {key:"o", label:"Opening", list:OPENINGS},
+ {key:"s", label:"Signature move", list:SIGNATURES},
+ {key:"v", label:"Voice", list:VOICES}
+];
+const TOTAL = WORLDS.length*3*OPENINGS.length*SIGNATURES.length*VOICES.length;
+
+/* ============ State ============ */
+const KEY = "seenfoundfelt.v1";
+let S = {me:{}, dna:{w:0,p:0,o:0,s:0,v:0}, locks:{}, checks:{}};
+try{ const raw = localStorage.getItem(KEY); if(raw){ S = Object.assign(S, JSON.parse(raw)); } }catch(e){}
+let fresh = !localStorage.getItem(KEY);
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const rnd = n => Math.floor(Math.random()*n);
+const pad = n => String(n+1).padStart(2,"0");
+
+/* ============ Toast & copy ============ */
+let toastT;
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("show"),2200); }
+async function copyText(text, msg){
+  try{ await navigator.clipboard.writeText(text); toast(msg||"Copied"); return; }catch(e){}
+  const ta=document.createElement("textarea"); ta.value=text; ta.setAttribute("readonly",""); ta.style.position="fixed"; ta.style.top="-1000px"; document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+  let ok=false; try{ ok=document.execCommand("copy"); }catch(e){}
+  document.body.removeChild(ta);
+  toast(ok ? (msg||"Copied") : "Copy blocked. Press and hold the text to select it.");
+}
+
+/* ============ Fonts for the preview card ============ */
+const loadedFonts = new Set();
+function loadFont(name){
+  if(loadedFonts.has(name)) return; loadedFonts.add(name);
+  const l=document.createElement("link"); l.rel="stylesheet";
+  l.href="https://fonts.googleapis.com/css2?family="+encodeURIComponent(name).replace(/%20/g,"+")+"&display=swap";
+  document.head.appendChild(l);
+}
+
+/* ============ Reels ============ */
+function listFor(key){ return key==="p" ? WORLDS[S.dna.w].p : REELS.find(r=>r.key===key).list; }
+function itemText(key, i){
+  const L=listFor(key), it=L[i];
+  if(key==="w") return {val:EMOJI[i]+" "+it.n, sub:it.v};
+  if(key==="p") return {val:it[0], sub:"", sw:it.slice(1)};
+  return {val:it[0], sub:it[1]};
+}
+function buildReels(){
+  const box=$("#reels"); box.innerHTML="";
+  REELS.forEach(r=>{
+    const el=document.createElement("div"); el.className="reel "+(r.cls||""); el.id="reel-"+r.key;
+    el.innerHTML=`<div class="rl"><span>${r.label}</span><span class="count"></span></div>
+      <div class="window"><div class="val"></div><div class="sub"></div><div class="sw"></div></div>
+      <div class="ctl"><button type="button" class="prev" aria-label="Previous ${r.label}">&#8249;</button><button type="button" class="next" aria-label="Next ${r.label}">&#8250;</button><button type="button" class="lock" aria-pressed="false">Lock</button></div>`;
+    el.querySelector(".prev").onclick=()=>step(r.key,-1);
+    el.querySelector(".next").onclick=()=>step(r.key,1);
+    el.querySelector(".lock").onclick=()=>{ S.locks[r.key]=!S.locks[r.key]; save(); paintReel(r.key); };
+    box.appendChild(el);
+  });
+}
+function paintReel(key, tmpIndex){
+  const el=$("#reel-"+key); const i = tmpIndex ?? S.dna[key];
+  const t=itemText(key,i), L=listFor(key);
+  el.querySelector(".val").textContent=t.val;
+  el.querySelector(".sub").textContent=t.sub;
+  el.querySelector(".sw").innerHTML = t.sw ? t.sw.map(c=>`<i style="background:${c}"></i>`).join("") : "";
+  el.querySelector(".count").textContent = (i+1)+" of "+L.length;
+  const locked=!!S.locks[key]; el.classList.toggle("locked",locked);
+  const lb=el.querySelector(".lock"); lb.textContent=locked?"Locked":"Lock"; lb.setAttribute("aria-pressed",locked);
+}
+function step(key,dir){
+  const L=listFor(key).length; S.dna[key]=(S.dna[key]+dir+L)%L;
+  if(key==="w") S.dna.p=Math.min(S.dna.p,2);
+  save(); renderAll();
+}
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let spinning=false;
+function spin(){
+  if(spinning) return; spinning=true;
+  const keys=REELS.map(r=>r.key).filter(k=>!S.locks[k]);
+  if(!keys.length){ toast("Every reel is locked. Unlock one to spin."); spinning=false; return; }
+  const target={...S.dna};
+  keys.forEach(k=>{ if(k!=="p") target[k]=rnd(REELS.find(r=>r.key===k).list.length); });
+  if(keys.includes("w")) target.w = Math.random()<.65 ? rnd(18) : rnd(WORLDS.length); // favour the boldest Worlds
+  if(keys.includes("p")) target.p=rnd(3);
+  if(reduce){ S.dna=target; save(); renderAll(); spinning=false; toast("Your DNA: "+dnaCode()); return; }
+  $("#machine").classList.add("spinning");
+  let done=0;
+  keys.forEach((k,idx)=>{
+    const el=$("#reel-"+k); el.classList.add("blur");
+    const stopAt=700+idx*320; const start=performance.now(); let last=0;
+    const len = k==="p"?3:REELS.find(r=>r.key===k).list.length;
+    (function tick(now){
+      const t=now-start;
+      if(t<stopAt){
+        const gap=40+ (t/stopAt)*130;
+        if(now-last>gap){ last=now; paintReel(k, rnd(len)); }
+        requestAnimationFrame(tick);
+      } else {
+        el.classList.remove("blur");
+        S.dna[k]=target[k]; paintReel(k);
+        if(k==="w") applyPreview();
+        if(++done===keys.length){ $("#machine").classList.remove("spinning"); spinning=false; save(); renderAll(); toast("Your DNA: "+dnaCode()); }
+      }
+    })(start);
+  });
+}
+function dnaCode(){ const d=S.dna; return `W${pad(d.w)}-P${d.p+1}-O${pad(d.o)}-S${pad(d.s)}-V${d.v+1}`; }
+function hashStr(s){ let h=2166136261; for(const c of s){ h^=c.charCodeAt(0); h=Math.imul(h,16777619);} return h>>>0; }
+function fromRoll(){
+  const raw=$("#rollIn").value.trim(); const digits=raw.replace(/\D/g,"");
+  if(digits.length<2){ toast("Type at least the last two digits of your roll number."); return; }
+  const last2=parseInt(digits.slice(-2),10); const h=hashStr(raw);
+  S.dna={ w:last2%WORLDS.length, p:h%3, o:(h>>>3)%OPENINGS.length, s:(h>>>8)%SIGNATURES.length, v:(h>>>13)%VOICES.length };
+  save(); renderAll(); toast("Roll number DNA: "+dnaCode());
+}
+
+function esc(s){ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+/* ============ Visual sketches of each World ============ */
+const L3 = `<div class="ln" style="width:92%"></div><div class="ln" style="width:74%"></div><div class="ln" style="width:84%"></div>`;
+const EMOJI = ["🌃","🌅","🪩","⚡","🥊","📺","🪐","🎨","🎤","🃏","💡","🍱","🕹️","⌨️","💥","🖥️","🚀","🗺️","🧱","💿","🎬","📖","🎫","🚇","🛡️","🕵️","✂️","📐","🟥","📱","📰","🏛️","💬","📓","✉️","🍳"];
+const SIG_ICON = ["🥚","🏷️","✨","🌤️","📡","💡","🚂","🎲","🗂️","🏆","🃏","📋","⌨️","📄","🧭","🔊"];
+const VOICE_SAMPLE = [
+ n=>`Hi, I'm ${n}. Come on in, I'd love to show you what I've been building.`,
+ n=>`${n}: part developer, part professional bug-finder (mostly my own bugs).`,
+ n=>`${n}. I build things that work. Here's the proof.`,
+ n=>`${n}. Building quietly. Shipping steadily.`,
+ n=>`${n}: the person who asks "but how does it actually work?" and then builds it.`,
+ n=>`It started with one broken web page. Now ${n} builds ones that work.`,
+ n=>`${n}. Student developer. Projects shipped, tools listed, links below.`,
+ n=>`${n}. I build to understand people, then to make their day a little easier.`
+];
+function initialsOf(n){ return (n||"Your Name").split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0].toUpperCase()).join("") || "YN"; }
+const CB = [["left","top"],["right","top"],["left","bottom"],["right","bottom"]].map(([x,y])=>`<i style="position:absolute;${x}:12px;${y}:12px;width:20px;height:20px;border-${x}:2px solid var(--a2);border-${y}:2px solid var(--a2)"></i>`).join("");
+const STARS = [[8,12,1.6],[22,70,1],[35,30,1.4],[48,85,1],[57,18,1.8],[70,62,1],[83,25,1.3],[92,78,1.6],[14,48,1],[44,8,1],[76,92,1.2],[96,40,1]].map(([x,y,r])=>`radial-gradient(${r}px ${r}px at ${x}% ${y}%,#fff,transparent)`).join(",");
+const MOCKS = [
+(n,l)=>`<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 75% 115%,var(--a) 0,transparent 55%);opacity:.45"></div><svg viewBox="0 0 400 120" preserveAspectRatio="none" style="position:absolute;left:0;bottom:0;width:100%;height:40%"><path d="M0 120V60H30V30H55V70H80V15H110V55H135V40H160V80H185V20H215V65H240V35H270V75H295V10H325V60H350V45H375V70H400V120Z" style="fill:var(--s)"/><g style="fill:var(--a2)">${[[38,45],[88,28],[96,48],[190,34],[198,52],[300,22],[307,42],[250,50],[340,70],[60,80],[120,70]].map(([x,y])=>`<rect x="${x}" y="${y}" width="4" height="6"/>`).join("")}</g></svg><div style="position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px)"></div>${CB}<div style="position:relative;padding:30px 34px"><div style="font-size:11px;letter-spacing:.2em;color:var(--a2)">ID // VERIFIED &nbsp;▮ NODE 07</div><div class="d" style="font-size:38px;line-height:1.08;margin:10px 0;font-weight:700;text-transform:uppercase;text-shadow:-2px 0 var(--a),2px 0 var(--a2),0 0 20px var(--a)">${n}</div><div style="font-size:15px;max-width:34ch">${l}</div><div style="display:inline-block;margin-top:16px;padding:9px 18px;background:var(--a);color:var(--b);font-weight:700;letter-spacing:.14em;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)">JACK IN ▸</div></div>`,
+(n,l)=>`<div style="position:absolute;inset:0;background:linear-gradient(180deg,var(--b) 0%,var(--s) 60%)"></div><div style="position:absolute;left:50%;top:8%;width:280px;height:280px;margin-left:-140px;border-radius:50%;background:radial-gradient(circle,var(--a) 0,transparent 65%);opacity:.6"></div><div style="position:absolute;left:50%;top:14%;width:190px;height:190px;margin-left:-95px;border-radius:50%;background:linear-gradient(180deg,var(--a2),var(--a));-webkit-mask:linear-gradient(180deg,#000 0 52%,transparent 52% 56%,#000 56% 64%,transparent 64% 69%,#000 69% 76%,transparent 76% 82%,#000 82% 88%,transparent 88% 94%,#000 94%);mask:linear-gradient(180deg,#000 0 52%,transparent 52% 56%,#000 56% 64%,transparent 64% 69%,#000 69% 76%,transparent 76% 82%,#000 82% 88%,transparent 88% 94%,#000 94%)"></div><div style="position:absolute;left:0;right:0;top:60%;bottom:0;background:var(--b);overflow:hidden"><div style="position:absolute;left:-60%;right:-60%;top:0;height:160%;background-image:linear-gradient(var(--a) 2px,transparent 2px),linear-gradient(90deg,var(--a) 2px,transparent 2px);background-size:44px 44px;transform:perspective(200px) rotateX(60deg);transform-origin:50% 0;opacity:.85"></div></div><div style="position:absolute;left:0;right:0;top:44%;text-align:center;padding:0 16px"><div class="d" style="font-size:42px;line-height:1.05;background:linear-gradient(180deg,#fff 0%,#fff 42%,var(--a2) 55%,var(--a) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 rgba(0,0,0,.55)) drop-shadow(0 0 14px var(--a))">${n}</div><div style="font-size:12px;margin-top:6px;letter-spacing:.35em;color:var(--a2)">SIDE A ▸ PLAY</div></div><div style="position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:13px;color:var(--i);text-shadow:0 1px 6px #000;padding:0 18px">${l}</div>`,
+(n,l)=>`<div style="position:absolute;width:280px;height:280px;left:-70px;top:-90px;border-radius:50%;background:var(--a);filter:blur(42px);opacity:.55"></div><div style="position:absolute;width:300px;height:300px;right:-80px;bottom:-110px;border-radius:50%;background:var(--a2);filter:blur(46px);opacity:.55"></div><div style="position:absolute;width:170px;height:170px;left:42%;top:30%;border-radius:50%;background:#ff9de2;filter:blur(40px);opacity:.45"></div><span style="position:absolute;right:16%;top:12%;font-size:28px;color:var(--a)">✦</span><span style="position:absolute;left:12%;bottom:16%;font-size:20px;color:var(--a2)">✧</span><span style="position:absolute;right:10%;bottom:28%;font-size:14px;color:var(--i)">✦</span><div style="position:relative;height:100%;padding:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center"><div style="font-size:11px;letter-spacing:.3em;font-weight:700">✦ WELCOME 2 THE WORLD OF ✦</div><div class="d" style="font-size:36px;line-height:1.1;margin:12px 0;background:linear-gradient(180deg,#ffffff 0%,#d6ddff 34%,#4e5380 50%,#f4f6ff 63%,#9aa6d6 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1.2px var(--i);filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))">${n}</div><div style="font-size:13px;max-width:36ch;background:var(--s);color:var(--i);padding:7px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.12)">${l}</div><div style="display:flex;gap:10px;margin-top:16px">${["projects","about","say hi ✉"].map((t,i)=>`<span style="padding:8px 16px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.95),${i===1?"var(--a2)":"var(--a)"});color:#141432;font-weight:700;font-size:12px;box-shadow:inset 0 -4px 8px rgba(0,0,0,.18),0 4px 10px rgba(0,0,0,.15);border:1px solid rgba(255,255,255,.85)">${t}</span>`).join("")}</div></div>`,
+(n,l,ini)=>`<div style="position:absolute;inset:-60%;background:repeating-conic-gradient(from 0deg at 50% 50%,var(--i) 0 1.2deg,transparent 1.2deg 7deg);opacity:.08"></div><div style="position:absolute;left:-10%;right:-10%;top:68%;height:44px;background:var(--a);transform:rotate(-4deg);display:flex;align-items:center;padding-left:16%;color:#fff;font-weight:700;letter-spacing:.25em;font-size:13px;box-shadow:0 6px 0 var(--i)">EPISODE 01 ▸ THE BEGINNING</div><div style="position:absolute;left:28px;top:28px;right:96px"><div style="font-size:11px;letter-spacing:.3em;color:var(--a2);font-weight:700">MAIN CHARACTER</div><div class="d" style="font-size:46px;line-height:1;margin-top:8px;text-shadow:4px 4px 0 var(--a2)">${n}</div><div style="font-size:13px;margin-top:12px;max-width:32ch">${l}</div></div><div style="position:absolute;right:26px;top:22px;writing-mode:vertical-rl;font-weight:700;letter-spacing:.3em;font-size:12px;color:var(--a)">PORTFOLIO ARC ・ 第一話</div><div style="position:absolute;right:30px;bottom:18px;width:68px;height:68px;border:4px solid var(--a);border-radius:50%;display:grid;place-items:center;color:var(--a);font-weight:900;font-size:24px;transform:rotate(-12deg);background:var(--s)">${ini}</div>`,
+(n,l,ini)=>`<div style="position:absolute;inset:0;background:linear-gradient(115deg,var(--a) 0 36%,var(--b) 36%)"></div><div style="position:absolute;left:5%;top:11%;bottom:13%;width:31%;background:var(--s);clip-path:polygon(0 0,100% 0,84% 100%,0 100%);display:grid;place-items:center;box-shadow:inset 0 0 0 4px var(--a2)"><div class="d" style="font-size:62px;color:var(--a2);font-style:italic">${ini}</div></div><div style="position:absolute;left:41%;right:5%;top:9%"><div style="font-size:12px;color:var(--a2);letter-spacing:.2em;font-weight:700">PLAYER 1 ▸ SELECTED</div><div class="d" style="font-size:32px;line-height:1.02;font-style:italic;margin:4px 0 8px;text-transform:uppercase">${n}</div><div style="font-size:12px;opacity:.9">${l}</div><div style="margin-top:10px;font-size:11px;font-weight:700;display:grid;gap:5px">${[["↓ ↘ → + P","Ship It"],["← → + K","Debug Combo"],["↓ ↓ + P","Design Burst"]].map(([c,t])=>`<div style="display:flex;gap:10px;align-items:center"><span style="background:var(--s);padding:2px 7px;color:var(--a2);min-width:82px">${c}</span><span>${t}</span></div>`).join("")}</div><div style="display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:12px">${[0,1,2,3,4,5].map(i=>`<i style="aspect-ratio:1;background:${i===0?"var(--a2)":"var(--s)"};outline:${i===0?"2px solid var(--i)":"none"}"></i>`).join("")}</div></div><div class="d blink" style="position:absolute;right:6%;bottom:7%;font-size:22px;color:var(--a2);font-style:italic">READY!</div>`,
+(n,l)=>`<div style="position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(127,127,127,.08) 0 1px,transparent 1px 3px)"></div>${[[20,58,"var(--a)",14],[52,36,"var(--a2)",-10],[80,28,"var(--a)",30]].map(([t,w,c,x])=>`<div style="position:absolute;top:${t}%;left:${18+x}%;width:${w}%;height:6px;background:${c};opacity:.55"></div>`).join("")}<div style="position:absolute;left:18px;top:14px;font-size:12px;color:var(--a);font-weight:700">● REC 00:03:14</div><div style="position:absolute;right:18px;top:14px;font-size:12px">CH 07</div><div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 30px"><div style="font-size:12px;letter-spacing:.3em;color:var(--a2);font-weight:700">▚ SIGNAL FOUND</div><div style="position:relative"><div class="d" style="font-size:46px;line-height:1.08;margin:8px 0;text-shadow:3px 0 var(--a),-3px 0 var(--a2)">${n}</div><div style="position:absolute;left:12%;top:46%;width:38%;height:7px;background:var(--b)"></div><div style="position:absolute;left:46%;top:30%;width:22%;height:4px;background:var(--a2);opacity:.8"></div></div><div style="font-size:13px;max-width:36ch">${l}</div></div><div style="position:absolute;left:18px;bottom:14px;font-size:11px;opacity:.8">PLAY ▶ &nbsp;SP &nbsp;0:00:14</div>`,
+(n,l)=>`<div style="position:absolute;inset:0;background-image:${STARS}"></div><div style="position:absolute;left:66%;top:54%;width:0;height:0">${[[110,44],[180,72],[250,100]].map(([w,h])=>`<div style="position:absolute;left:${-w}px;top:${-h}px;width:${w*2}px;height:${h*2}px;border:1px solid var(--i);opacity:.28;border-radius:50%"></div>`).join("")}<div style="position:absolute;left:-34px;top:-34px;width:68px;height:68px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,var(--a) 48%);box-shadow:0 0 50px var(--a)"></div>${[[95,-22,14,"var(--a2)"],[-169,-25,20,"var(--a)"],[125,87,12,"var(--i)"],[-235,34,16,"var(--a2)"]].map(([x,y,r,c])=>`<i style="position:absolute;left:${x-r/2}px;top:${y-r/2}px;width:${r}px;height:${r}px;border-radius:50%;background:${c};box-shadow:0 0 10px ${c}"></i>`).join("")}</div><div style="position:absolute;left:26px;top:24px;max-width:48%"><div style="font-size:11px;letter-spacing:.25em;color:var(--a2)">SYSTEM 01 · HOME STAR</div><div class="d" style="font-size:28px;line-height:1.15;margin:8px 0">${n}</div><div style="font-size:13px">${l}</div></div><div style="position:absolute;left:26px;bottom:18px;font-size:11px;opacity:.8">3 planets · tap one to fly there</div>`,
+(n,l,ini)=>`<div style="position:absolute;inset:0;background-image:linear-gradient(rgba(0,0,0,.3) 2px,transparent 2px),linear-gradient(90deg,rgba(0,0,0,.22) 2px,transparent 2px);background-size:64px 30px"></div><div style="position:absolute;inset:0;background:radial-gradient(ellipse at 30% 40%,rgba(255,255,255,.08),transparent 60%)"></div><div class="d" style="position:absolute;left:6%;top:15%;max-width:62%;font-size:54px;line-height:1;color:var(--a);transform:rotate(-7deg);text-shadow:3px 3px 0 var(--a2),6px 6px 0 rgba(0,0,0,.5)">${n}</div><svg viewBox="0 0 200 60" style="position:absolute;left:9%;top:47%;width:46%;height:60px"><g style="fill:var(--a)"><rect x="24" y="0" width="5" height="34" rx="2.5"/><circle cx="26.5" cy="36" r="4"/><rect x="86" y="0" width="4" height="20" rx="2"/><circle cx="88" cy="22" r="3.4"/><rect x="150" y="0" width="5" height="44" rx="2.5"/><circle cx="152.5" cy="46" r="4"/></g></svg><div style="position:absolute;right:7%;top:12%;width:132px;background:#fff;color:#111;border-radius:10px;overflow:hidden;transform:rotate(7deg);box-shadow:0 4px 12px rgba(0,0,0,.4);text-align:center;font-size:11px"><div style="background:var(--a);color:#fff;font-weight:700;padding:5px 4px;line-height:1.1">HELLO<br><span style="font-weight:400">my name is</span></div><div class="d" style="font-size:24px;padding:8px 4px">${ini}</div></div><div style="position:absolute;left:7%;bottom:11%;max-width:62%;background:var(--s);color:var(--i);padding:9px 13px;font-size:13px;transform:rotate(-1.5deg);box-shadow:0 3px 8px rgba(0,0,0,.35)"><i style="position:absolute;left:40%;top:-8px;width:54px;height:16px;background:var(--a2);opacity:.75;transform:rotate(-4deg)"></i>${l}</div>`,
+(n,l)=>`<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 15% -10%,var(--a) 0,transparent 50%),radial-gradient(ellipse at 88% -10%,var(--a2) 0,transparent 46%)"></div><div style="position:relative;height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:20px 18px"><div style="font-size:11px;letter-spacing:.35em;font-weight:700">LIVE · ONE NIGHT ONLY</div><div class="d" style="font-size:56px;line-height:.95;text-transform:uppercase;margin:12px 0 6px">${n}</div><div style="font-size:12px;letter-spacing:.3em;color:var(--a2);font-weight:700">★ HEADLINER ★</div><div class="d" style="font-size:22px;text-transform:uppercase;margin-top:12px;line-height:1.15">Projects · Skills · Journey</div><div style="font-size:13px;text-transform:uppercase;letter-spacing:.08em;opacity:.85;margin-top:4px;max-width:44ch">${l}</div><div style="margin-top:auto;padding:7px 18px;background:var(--a);color:#fff;font-weight:700;border-radius:4px;font-size:12px;letter-spacing:.18em">ALL ACCESS ✦ GET IN TOUCH</div></div>`,
+(n,l,ini)=>`<div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,var(--s),var(--b) 72%)"></div><span style="position:absolute;left:14%;top:18%;font-size:22px;color:var(--a2)">✦</span><span style="position:absolute;right:14%;bottom:20%;font-size:18px;color:var(--a)">✦</span><div style="position:absolute;left:50%;top:50%;width:206px;height:286px;margin:-143px 0 0 -103px;border-radius:14px;padding:7px;background:linear-gradient(125deg,#ff9de2,#9ad7ff 25%,#fff7a8 45%,#a8ffcf 65%,#c3a8ff 85%);box-shadow:0 14px 34px rgba(0,0,0,.45);transform:rotate(-4deg)"><div style="height:100%;border-radius:9px;background:var(--s);color:var(--i);padding:10px;display:flex;flex-direction:column"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><div class="d" style="font-size:16px;line-height:1.1">${n}</div><span style="color:var(--a);font-size:12px;white-space:nowrap">★★★</span></div><div style="flex:none;height:106px;margin:8px 0;border-radius:6px;background:linear-gradient(135deg,var(--a),var(--a2));display:grid;place-items:center;position:relative;overflow:hidden"><span class="d" style="font-size:50px;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.3)">${ini}</span><i style="position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.6) 45%,transparent 60%)"></i></div><div style="font-size:10px;letter-spacing:.15em;color:var(--a);font-weight:700">TYPE: BUILDER · RARE</div><div style="font-size:11px;margin-top:6px;line-height:1.35">${l}</div><div style="margin-top:auto;font-size:9px;opacity:.7;display:flex;justify-content:space-between"><span>SERIES 01</span><span>001/001</span></div></div></div>`,
+(n,l)=>`<div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:34px 34px"></div><i style="position:absolute;left:30%;top:0;width:2px;height:22%;background:rgba(255,255,255,.18)"></i><i style="position:absolute;right:30%;top:0;width:2px;height:22%;background:rgba(255,255,255,.18)"></i><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px"><div class="d" style="font-size:52px;line-height:1.1;color:#fff;text-shadow:0 0 4px #fff,0 0 10px var(--a),0 0 22px var(--a),0 0 46px var(--a)">${n}</div><div style="font-size:14px;margin-top:14px;max-width:34ch;opacity:.85">${l}</div><div class="d" style="margin-top:18px;padding:4px 16px;border:2px solid var(--a2);border-radius:10px;color:var(--a2);font-size:20px;box-shadow:0 0 12px var(--a2),inset 0 0 12px var(--a2);text-shadow:0 0 8px var(--a2)">OPEN</div></div><div style="position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(transparent,rgba(0,0,0,.35))"></div>`,
+(n,l,ini)=>`<div style="position:absolute;inset:0;padding:14px;display:grid;grid-template-columns:1.5fr 1fr 1fr;grid-template-rows:1.35fr 1fr;gap:10px"><div style="grid-column:span 2;background:var(--s);border-radius:18px;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 2px 10px rgba(0,0,0,.08)"><div style="font-size:11px;color:var(--a);font-weight:700">● Open to opportunities</div><div class="d" style="font-size:30px;line-height:1.05;font-weight:700;margin-top:6px;letter-spacing:-.02em">${n}</div><div style="font-size:12px;opacity:.75;margin-top:4px">${l}</div></div><div style="background:var(--a);border-radius:18px;display:grid;place-items:center;color:#fff"><span class="d" style="font-size:40px;font-weight:700">${ini}</span></div><div style="background:var(--s);border-radius:18px;padding:12px;box-shadow:0 2px 10px rgba(0,0,0,.08)"><div style="font-size:10px;opacity:.6;letter-spacing:.1em">LOCAL TIME</div><div class="d" style="font-size:26px;font-weight:700">10:42</div></div><div style="background:var(--s);border-radius:18px;padding:12px;box-shadow:0 2px 10px rgba(0,0,0,.08)"><div style="font-size:10px;opacity:.6;letter-spacing:.1em">NOW BUILDING</div><div style="font-size:13px;font-weight:700;margin-top:4px">Portfolio v1 <span style="color:var(--a2)">●</span></div></div><div style="background:var(--i);color:var(--b);border-radius:18px;padding:12px;display:flex;align-items:flex-end;justify-content:space-between;font-weight:700"><span>Say hi</span><span style="font-size:11px;border:1px solid;border-radius:6px;padding:1px 6px">⌘K</span></div></div>`,
+(n,l)=>`<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;gap:16px"><div class="d" style="font-size:10px;color:var(--a2)">HI-SCORE 999990</div><div class="d" style="font-size:26px;line-height:1.35;color:var(--a);text-shadow:3px 3px 0 var(--a2)">${n}</div><div style="font-size:12px;max-width:32ch">${l}</div><div class="d blink" style="font-size:12px">PRESS START</div></div><div style="position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px);pointer-events:none"></div>`,
+(n,l)=>`<div style="position:absolute;inset:0;padding:16px;font-size:13px;line-height:1.6"><div style="display:flex;gap:6px;margin-bottom:10px">${["var(--a)","var(--a2)","var(--i)"].map(c=>`<i style="width:10px;height:10px;border-radius:50%;background:${c};opacity:.8"></i>`).join("")}</div><div><span style="color:var(--a)">guest@portfolio:~$</span> whoami</div><div class="d" style="font-size:28px;line-height:1.2;margin:2px 0 8px;font-weight:700">${n}</div><div><span style="color:var(--a)">guest@portfolio:~$</span> cat about.md</div><div style="opacity:.9">${l}</div><div><span style="color:var(--a)">guest@portfolio:~$</span> <span class="blink" style="display:inline-block;width:9px;height:16px;background:var(--i);vertical-align:middle"></span></div><div style="margin-top:8px;font-size:11px;color:var(--a2)">try: help, projects, contact</div></div>`,
+(n,l)=>`<div style="position:absolute;inset:0;padding:10px;display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:1fr 1fr;gap:8px;background:var(--i)"><div style="grid-row:span 2;background:var(--b);background-image:radial-gradient(var(--a) 1.2px,transparent 1.7px);background-size:9px 9px;border:3px solid var(--i);position:relative;padding:14px"><div class="d" style="font-size:44px;line-height:.95;color:var(--a);-webkit-text-stroke:1.5px var(--i);transform:rotate(-4deg);text-shadow:3px 3px 0 var(--i)">${n}</div><div style="position:absolute;left:12px;right:12px;bottom:14px;background:#fff;color:#111;border:3px solid #111;border-radius:18px;padding:8px 10px;font-size:13px">${l}</div></div><div style="background:var(--a2);border:3px solid var(--i);display:grid;place-items:center"><span class="d" style="font-size:34px;color:#fff;-webkit-text-stroke:1px #111;transform:rotate(6deg)">POW!</span></div><div style="background:var(--s);color:var(--i);border:3px solid var(--i);padding:10px">${L3}</div></div>`,
+(n,l,ini)=>`<div style="position:absolute;left:14px;top:14px;display:grid;gap:14px;font-size:11px;text-align:center;color:var(--a2)">${["projects","skills","mail"].map(t=>`<div><div style="width:34px;height:28px;margin:auto;background:var(--s);border:2px solid var(--i);box-shadow:2px 2px 0 var(--i)"></div>${t}</div>`).join("")}</div>
+  <div style="position:absolute;left:78px;right:16px;top:20px;background:var(--s);border:2px solid;border-color:#fff var(--i) var(--i) #fff;box-shadow:3px 3px 0 rgba(0,0,0,.35);color:var(--i)"><div style="background:var(--a);color:var(--a2);padding:4px 8px;display:flex;justify-content:space-between;font-family:var(--fd);font-size:18px">about_me.txt<span>_ □ ×</span></div><div style="padding:12px 14px"><div class="d" style="font-size:38px;line-height:1">${n}</div><div style="font-size:13px;margin-top:6px">${l}</div>${L3}</div></div>
+  <div style="position:absolute;left:0;right:0;bottom:0;height:34px;background:var(--s);color:var(--i);border-top:2px solid #fff;display:flex;align-items:center;justify-content:space-between;padding:0 8px;font-family:var(--fd);font-size:18px"><span style="border:2px solid;border-color:#fff var(--i) var(--i) #fff;padding:0 8px">Start</span><span>10:42</span></div>`,
+(n,l,ini)=>`<div style="position:absolute;inset:0;background-image:linear-gradient(var(--i) 1px,transparent 1px),linear-gradient(90deg,var(--i) 1px,transparent 1px);background-size:28px 28px;opacity:.07"></div><div style="position:relative;padding:18px;display:grid;grid-template-columns:1fr auto;gap:10px"><div><div style="font-size:11px;color:var(--a)">● LIVE / MISSION 01</div><div class="d" style="font-size:34px;line-height:1;margin:8px 0;font-weight:700">${n}</div><div style="font-size:12px">${l}</div><div class="d" style="font-size:28px;margin-top:14px;color:var(--a)">T-00:00:10</div></div><div style="width:92px;height:92px;border-radius:50%;border:4px solid var(--a);display:grid;place-items:center;background:var(--s)"><span class="d" style="font-size:28px;font-weight:700">${ini}</span></div></div><div style="position:absolute;left:18px;right:18px;bottom:16px;display:flex;gap:8px;font-size:10px">${["NAV","SYS","COMMS","GO"].map(t=>`<span style="flex:1;border:1px solid;padding:5px;text-align:center"><i style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--a2);margin-right:4px"></i>${t}</span>`).join("")}</div>`,
+(n,l)=>`<div style="position:absolute;inset:0;background-image:linear-gradient(45deg,rgba(0,0,0,.13) 25%,transparent 25%,transparent 75%,rgba(0,0,0,.13) 75%),linear-gradient(45deg,rgba(0,0,0,.13) 25%,transparent 25%,transparent 75%,rgba(0,0,0,.13) 75%);background-size:32px 32px;background-position:0 0,16px 16px"></div><div class="d" style="position:absolute;left:24px;top:22px"><div style="font-size:30px;color:var(--a);text-shadow:3px 3px 0 rgba(0,0,0,.5)">${n}</div><div style="font-size:14px">★ Press any key ★</div></div><div style="position:absolute;left:48%;top:118px;display:grid;grid-template-columns:repeat(3,8px);gap:0">${[0,1,0,1,1,1,0,1,0,1,0,1].map(o=>`<i style="width:8px;height:8px;background:${o?"var(--a2)":"transparent"}"></i>`).join("")}</div><div style="position:absolute;left:14px;right:14px;bottom:14px;background:var(--s);border:4px solid var(--i);padding:10px 12px;font-size:13px">${l} <span class="blink">▼</span></div>`,
+(n,l)=>`<div style="position:absolute;inset:0;padding:18px"><div style="border:3px solid var(--i);background:var(--s);padding:14px;box-shadow:8px 8px 0 var(--i)"><div class="d" style="font-size:42px;line-height:.92;font-weight:700;letter-spacing:-.03em">${n}</div><div style="font-size:13px;margin-top:8px">${l}</div></div><div style="display:flex;gap:10px;margin-top:22px;flex-wrap:wrap">${["Work","About","Contact"].map((t,i)=>`<span style="border:3px solid var(--i);background:${i?"var(--s)":"var(--a)"};padding:8px 14px;font-weight:700;box-shadow:4px 4px 0 var(--i)">${t}</span>`).join("")}</div><div style="position:absolute;right:20px;bottom:30px;background:var(--a2);border:3px solid var(--i);padding:6px 10px;transform:rotate(8deg);font-weight:700;font-size:12px">Open to work!</div></div>`,
+(n,l)=>`<div style="position:absolute;inset:0;display:flex;align-items:center;padding:20px;gap:0"><div style="position:relative;width:150px;height:150px;flex:none"><div style="position:absolute;left:58px;top:5px;width:140px;height:140px;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 2px,#2a2a2a 2px 4px);display:grid;place-items:center"><div style="width:46px;height:46px;border-radius:50%;background:var(--a)"></div></div><div style="position:absolute;inset:0;background:var(--a2);display:flex;flex-direction:column;justify-content:flex-end;padding:10px;box-shadow:4px 4px 16px rgba(0,0,0,.3)"><div class="d" style="font-size:28px;line-height:.95;color:var(--b)">${n}</div></div></div><div style="margin-left:66px;font-size:12px;flex:1;min-width:0"><div style="font-size:11px;opacity:.7">SIDE A</div>${["Intro","About me","Projects","Journey"].map((t,i)=>`<div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(127,127,127,.35);padding:5px 0;gap:8px"><span>0${i+1} ${t}</span><span>3:0${i+2}</span></div>`).join("")}<div style="font-size:11px;margin-top:8px;font-style:italic">${l}</div></div></div>`,
+(n,l)=>`<div style="position:absolute;left:0;right:0;top:0;height:40px;background:#000"></div><div style="position:absolute;left:0;right:0;bottom:0;height:40px;background:#000"></div><div style="position:absolute;inset:40px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 20px"><div style="font-size:12px;font-style:italic;color:var(--a2)">a portfolio by</div><div class="d" style="font-size:48px;line-height:1;text-transform:uppercase;margin:4px 0">${n}</div><div style="font-size:13px;max-width:34ch;font-style:italic">${l}</div><div style="margin-top:12px;font-size:11px;color:var(--a);border:1px solid;padding:3px 10px">NOW SHOWING</div></div>`,
+(n,l,ini)=>`<div style="position:absolute;inset:0;padding:14px 18px"><div class="d" style="font-size:60px;line-height:.9;color:var(--a);letter-spacing:-.02em;white-space:nowrap;overflow:hidden">${n}</div><div style="display:flex;justify-content:space-between;font-size:10px;margin-top:4px;border-bottom:1px solid;padding-bottom:4px"><span>ISSUE 01</span><span>THE PORTFOLIO ISSUE</span></div><div style="position:absolute;right:18px;bottom:0;width:44%;height:60%;background:var(--s);border-radius:140px 140px 0 0;display:grid;place-items:center"><span class="d" style="font-size:60px;color:var(--a2)">${ini}</span></div><div style="position:absolute;left:18px;bottom:22px;width:48%"><div class="d" style="font-size:20px;line-height:1.1">${l}</div><div style="font-size:11px;margin-top:8px;color:var(--a2)">Inside: the projects, the journey, the plan</div></div></div>`,
+(n,l)=>`<div style="position:absolute;inset:0;display:grid;place-items:center;padding:16px"><div style="width:100%;display:grid;grid-template-columns:1fr 84px;background:var(--s);border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.18);overflow:hidden"><div style="padding:16px 18px;border-right:2px dashed var(--b)"><div style="font-size:11px;letter-spacing:.1em;color:var(--a)">BOARDING PASS</div><div style="font-size:11px;opacity:.7;margin-top:8px">Passenger</div><div class="d" style="font-size:28px;line-height:1">${n}</div><div style="display:flex;align-items:center;gap:10px;margin-top:12px"><div><div class="d" style="font-size:24px">NOW</div><div style="font-size:10px">Today</div></div><div style="flex:1;border-top:2px dashed var(--a2);position:relative"><span style="position:absolute;left:42%;top:-12px;color:var(--a)">✈</span></div><div><div class="d" style="font-size:24px">NXT</div><div style="font-size:10px">Dream role</div></div></div><div style="font-size:12px;margin-top:10px;opacity:.85">${l}</div></div><div style="padding:14px 10px;display:flex;flex-direction:column;justify-content:space-between"><div style="font-size:10px">GATE<div class="d" style="font-size:22px;color:var(--a)">A1</div></div><div style="height:64px;background:repeating-linear-gradient(90deg,var(--i) 0 2px,transparent 2px 4px,var(--i) 4px 5px,transparent 5px 8px)"></div></div></div></div>`,
+(n,l)=>`<svg viewBox="0 0 400 340" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%"><g style="fill:none;stroke-width:12;stroke-linecap:round;stroke-linejoin:round"><path d="M-10 270 H130 L210 190 H420" style="stroke:var(--a)"/><path d="M210 -10 V190 L290 270 V350" style="stroke:var(--a2)"/><path d="M60 120 L130 190 L210 190" style="stroke:var(--i);opacity:.45"/></g><g style="fill:var(--s);stroke:var(--i);stroke-width:4"><circle cx="130" cy="270" r="9"/><circle cx="340" cy="190" r="9"/><circle cx="290" cy="270" r="9"/><circle cx="210" cy="80" r="9"/><circle cx="210" cy="190" r="16"/></g></svg><div style="position:absolute;left:16px;top:16px;background:var(--s);padding:10px 14px;border-radius:8px;max-width:62%;box-shadow:0 3px 0 var(--a)"><div style="font-size:11px;opacity:.7">Interchange</div><div class="d" style="font-size:28px;line-height:1;font-weight:700">${n}</div><div style="font-size:12px;margin-top:4px">${l}</div></div>`,
+(n,l)=>`<div style="position:absolute;inset:14px;border:3px double var(--a);background:var(--s);padding:16px"><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--a)"><span>CHARACTER SHEET</span><span>LEVEL 3</span></div><div class="d" style="font-size:30px;line-height:1;margin:8px 0">${n}</div><div style="font-size:12px;font-style:italic">Class: Builder of Things</div><div style="font-size:12px;margin-top:6px">${l}</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px;font-size:11px">${["Abilities","Quests","Inventory","Party"].map(t=>`<div style="border:1px solid var(--a2);padding:6px"><span style="color:var(--a2)">◆</span> ${t}</div>`).join("")}</div></div>`,
+(n,l)=>`<div style="position:absolute;inset:0;background-image:radial-gradient(rgba(0,0,0,.13) 1px,transparent 1.6px);background-size:6px 6px"></div><svg style="position:absolute;inset:0;width:100%;height:100%"><path d="M90 40 L300 150 L150 260 L360 240" style="fill:none;stroke:var(--a);stroke-width:2"/></svg><div style="position:absolute;left:22px;top:26px;width:60%;background:var(--s);padding:12px;transform:rotate(-2deg);box-shadow:0 4px 10px rgba(0,0,0,.25)"><i style="position:absolute;left:50%;top:-6px;width:12px;height:12px;border-radius:50%;background:var(--a)"></i><div style="font-size:11px">CASE #001</div><div class="d" style="font-size:26px;line-height:1.05">Who is ${n}?</div><div style="font-size:12px;margin-top:6px">${l}</div></div><div style="position:absolute;right:22px;bottom:28px;width:42%;background:var(--s);padding:10px;transform:rotate(3deg);font-size:11px;box-shadow:0 4px 10px rgba(0,0,0,.25)"><i style="position:absolute;left:50%;top:-6px;width:12px;height:12px;border-radius:50%;background:var(--a2)"></i>Evidence A: the projects${L3}</div><div style="position:absolute;right:26px;top:30px;border:3px solid var(--a);color:var(--a);padding:2px 8px;font-weight:700;transform:rotate(12deg);font-size:13px">CLASSIFIED</div>`,
+(n,l,ini,raw)=>`<div style="position:absolute;right:-10px;bottom:30px;width:160px;height:96px;background:var(--a);transform:rotate(-8deg);clip-path:polygon(0 8%,100% 0,96% 100%,4% 92%)"></div><div style="position:absolute;inset:0;padding:18px"><div style="display:flex;flex-wrap:wrap;gap:4px">${[...raw].slice(0,14).map((c,i)=>c===" "?`<span style="width:10px"></span>`:`<span class="d" style="font-size:28px;padding:2px 6px;display:inline-block;background:${["var(--a)","var(--i)","var(--s)","var(--a2)"][i%4]};color:${["var(--s)","var(--b)","var(--i)","var(--s)"][i%4]};transform:rotate(${(i%3-1)*5}deg)">${esc(c)}</span>`).join("")}</div><div style="margin-top:16px;font-size:14px;max-width:32ch;position:relative"><span style="position:absolute;left:2px;top:2px;color:var(--a);opacity:.7">${l}</span><span style="position:relative">${l}</span></div><div style="position:absolute;left:18px;bottom:18px;font-size:11px">ISSUE #1, PHOTOCOPIED WITH LOVE</div></div>`,
+(n,l)=>`<div style="position:absolute;inset:0;background-image:linear-gradient(var(--a2) 1px,transparent 1px),linear-gradient(90deg,var(--a2) 1px,transparent 1px);background-size:24px 24px;opacity:.22"></div><div style="position:relative;padding:22px"><div style="font-size:11px;color:var(--a2)">FIG. 1: PORTFOLIO, FRONT ELEVATION</div><div class="d" style="font-size:38px;line-height:1;margin:8px 0;font-weight:700">${n}</div><div style="display:flex;align-items:center;gap:6px;color:var(--a);font-size:11px;width:72%"><span>◂</span><span style="flex:1;border-top:1.5px solid"></span><span>1:1</span><span style="flex:1;border-top:1.5px solid"></span><span>▸</span></div><div style="font-size:13px;margin-top:10px;max-width:30ch">${l}</div></div><div style="position:absolute;right:14px;bottom:14px;border:1.5px solid var(--i);font-size:10px;display:grid;grid-template-columns:auto auto">${[["DRAWN BY",n],["SCALE","1:1"],["REV","A"]].map(([a,b])=>`<span style="border:1px solid;padding:3px 6px;opacity:.75">${a}</span><span style="border:1px solid;padding:3px 6px">${b}</span>`).join("")}</div>`,
+(n,l)=>`<div style="position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(6,1fr);padding:16px;gap:6px"><div style="grid-column:5/7;grid-row:1/4;background:var(--a)"></div><div style="grid-column:1/4;grid-row:1/3;font-size:12px;line-height:1.3">${l}</div><div style="grid-column:4/5;grid-row:1/3;font-size:12px">01<br>02<br>03</div><div class="d" style="grid-column:1/7;grid-row:4/7;font-size:54px;line-height:.9;align-self:end;letter-spacing:-.03em;overflow-wrap:anywhere">${n}</div></div>`,
+(n,l)=>`<div style="position:absolute;right:-40px;bottom:-40px;width:180px;height:180px;border-radius:50%;background:var(--a2)"></div><div style="position:absolute;inset:0;padding:14px;display:flex;flex-direction:column"><div style="display:flex;gap:4px">${[1,0,0,0,0].map(o=>`<i style="flex:1;height:3px;border-radius:2px;background:var(--i);opacity:${o?1:.3}"></i>`).join("")}</div><div style="flex:1;display:flex;flex-direction:column;justify-content:center;position:relative"><div style="font-size:14px">Your year with</div><div class="d" style="font-size:44px;line-height:.95;color:var(--a);margin:6px 0;font-weight:700">${n}</div><div style="font-size:14px;max-width:28ch">${l}</div></div><div style="font-size:11px;opacity:.8;position:relative">Tap to continue</div></div>`,
+(n,l)=>`<div style="padding:16px 20px"><div style="display:flex;justify-content:space-between;font-size:11px;border-bottom:1px solid;padding-bottom:4px"><span>Vol. 1</span><span>Palayamkottai Edition</span><span>Free</span></div><div class="d" style="font-size:40px;text-align:center;line-height:1.05;margin:8px 0;font-weight:700">The ${n} Times</div><div style="border-top:3px double var(--i);border-bottom:1px solid var(--i);height:5px;margin-bottom:12px"></div><div style="display:grid;grid-template-columns:1.4fr 1fr;gap:16px"><div><div class="d" style="font-size:21px;line-height:1.15;font-weight:700;color:var(--a)">${l}</div>${L3}${L3}</div><div style="border-left:1px solid;padding-left:12px"><div style="height:76px;background:radial-gradient(var(--i) 1px,transparent 1.6px) 0 0/5px 5px;opacity:.55"></div>${L3}</div></div></div>`,
+(n,l)=>`<div style="position:absolute;inset:0;display:grid;grid-template-columns:1fr 1.1fr;gap:22px;align-items:center;padding:26px"><div style="aspect-ratio:3/4;border:10px solid var(--s);outline:1px solid var(--i);box-shadow:0 10px 24px rgba(0,0,0,.18);background:var(--a);position:relative"><div style="position:absolute;inset:22%;border-radius:50%;background:var(--a2)"></div></div><div><div style="font-size:11px;letter-spacing:.12em">No. 01</div><div class="d" style="font-size:34px;line-height:1;margin:6px 0">${n}</div><div style="font-size:12px;font-style:italic">${l}</div><div style="border-top:1px solid;margin-top:10px;padding-top:6px;font-size:11px">On permanent display<br>The ${n} Collection</div></div></div>`,
+(n,l,ini)=>`<div style="position:absolute;inset:0;display:flex;flex-direction:column"><div style="background:var(--a);color:#fff;padding:10px 14px;display:flex;gap:10px;align-items:center"><span style="width:34px;height:34px;border-radius:50%;background:var(--s);color:var(--i);display:grid;place-items:center;font-weight:700">${ini}</span><div><div class="d" style="font-weight:700">${n}</div><div style="font-size:11px;opacity:.85">online</div></div></div><div style="flex:1;padding:14px;display:flex;flex-direction:column;gap:8px;font-size:13px"><div style="align-self:flex-start;background:var(--s);padding:8px 12px;border-radius:14px 14px 14px 4px">Hey! Who are you?</div><div style="align-self:flex-end;background:var(--a2);color:#fff;padding:8px 12px;border-radius:14px 14px 4px 14px;max-width:78%">${l}</div><div style="align-self:flex-start;background:var(--s);padding:8px 14px;border-radius:14px;letter-spacing:3px">•••</div></div><div style="display:flex;gap:6px;padding:0 14px 14px;font-size:11px">${["Projects","Skills","Say hi"].map(t=>`<span style="border:1.5px solid var(--a);padding:4px 10px;border-radius:99px">${t}</span>`).join("")}</div></div>`,
+(n,l)=>`<div style="position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 27px,rgba(0,0,0,.09) 27px 28px)"></div><div style="position:absolute;left:50%;top:6px;width:90px;height:24px;margin-left:-45px;background:var(--a2);opacity:.45;transform:rotate(-3deg)"></div><div style="position:relative;padding:36px 24px"><div class="d" style="font-size:38px;line-height:1">Field Notes of ${n}</div><svg viewBox="0 0 200 12" style="width:60%;height:12px"><path d="M2 8 Q50 0 100 7 T198 5" style="fill:none;stroke:var(--a);stroke-width:3"/></svg><div style="font-size:14px;margin-top:8px;max-width:32ch">${l}</div><div style="display:flex;gap:14px;margin-top:16px;align-items:center">${[0,1].map(i=>`<div style="width:84px;background:#fff;padding:6px 6px 18px;box-shadow:0 4px 10px rgba(0,0,0,.15);transform:rotate(${i?4:-5}deg)"><div style="height:56px;background:${i?"var(--a2)":"var(--a)"}"></div></div>`).join("")}<div class="d" style="font-size:22px;color:var(--a)">day one</div></div></div>`,
+(n,l,ini)=>`<div style="position:absolute;inset:16px;background:var(--s);padding:16px;box-shadow:0 8px 20px rgba(0,0,0,.15);border:8px solid transparent;border-image:repeating-linear-gradient(45deg,var(--a) 0 10px,var(--s) 10px 20px,var(--a2) 20px 30px,var(--s) 30px 40px) 8"><div style="position:absolute;right:14px;top:12px;width:60px;height:70px;background:var(--a2);outline:3px dotted var(--s);outline-offset:-4px;display:grid;place-items:center;color:var(--s);font-weight:700">${ini}</div><div style="position:absolute;right:60px;top:48px;width:70px;height:70px;border:2px solid var(--a);border-radius:50%;opacity:.6;display:grid;place-items:center;font-size:9px;color:var(--a);transform:rotate(-14deg);text-align:center">POSTED<br>2026</div><div style="font-size:12px;font-style:italic">Greetings from</div><div class="d" style="font-size:34px;line-height:1;margin:4px 0;max-width:64%">${n}</div><div style="font-size:13px;max-width:60%">${l}</div></div>`,
+(n,l)=>`<div style="position:absolute;left:0;right:0;top:0;height:18px;background:repeating-conic-gradient(var(--a) 0 25%,var(--s) 0 50%) 0 0/18px 18px;opacity:.6"></div><div style="position:absolute;inset:34px 18px 18px;background:var(--s);border-radius:6px;padding:16px;box-shadow:0 6px 18px rgba(0,0,0,.12)"><div style="font-size:11px;color:var(--a)">RECIPE No. 1 / serves any team</div><div class="d" style="font-size:28px;line-height:1.05;margin:6px 0">The Recipe for ${n}</div><div style="font-size:12px">${l}</div><div style="margin-top:10px;font-size:12px">${["A generous cup of curiosity","Two spoons of code","A pinch of design"].map(t=>`<div style="display:flex;gap:8px;align-items:center;padding:2px 0"><i style="width:11px;height:11px;border:1.5px solid var(--a2);display:inline-block"></i>${t}</div>`).join("")}</div></div>`
+];
+function mockStyle(wi,pi){ const W=WORLDS[wi], P=W.p[pi]; return `--b:${P[1]};--s:${P[2]};--i:${P[3]};--a:${P[4]};--a2:${P[5]};--fd:"${W.f[0]}",Georgia,serif;--fb:"${W.f[1]}",system-ui,sans-serif`; }
+function mockHTML(wi,pi,rawName,rawLine){
+  const nm=esc(rawName), ln=esc(rawLine);
+  return `<div class="mk" style='${mockStyle(wi,pi)}'>${MOCKS[wi](nm,ln,esc(initialsOf(rawName)),rawName)}</div>`;
+}
+function previewName(){ return displayName() || "Your Name"; }
+function previewLine(){ return (S.me.oneliner||"").trim() || WORLDS[S.dna.w].v; }
+
+/* ============ Opening previews ============ */
+let opTimers=[];
+function clearOp(){ opTimers.forEach(clearTimeout); opTimers.forEach(clearInterval); opTimers=[]; $$("#stage .op").forEach(e=>e.remove()); }
+function later(fn,ms){ opTimers.push(setTimeout(fn,ms)); }
+function playOpening(){
+  clearOp();
+  const st=$("#stage"), name=previewName(), o=S.dna.o;
+  const words=parseList(S.me.words).slice(0,3); while(words.length<3) words.push(["curious","creative","builder"][words.length]);
+  const ov=document.createElement("div"); ov.className="op"; ov.setAttribute("style",mockStyle(S.dna.w,S.dna.p)); st.appendChild(ov);
+  const anim=(el,k,opt)=>el.animate(k,Object.assign({fill:"forwards",easing:"cubic-bezier(.2,.7,.2,1)"},opt));
+  let end=2200;
+  if(reduce){ ov.innerHTML=`<div class="big">${esc(name)}</div>`; later(()=>ov.classList.add("out"),600); later(clearOp,1100); return; }
+  switch(o){
+    case 0: { ov.innerHTML=`<div class="big"><span class="tw"></span><span class="blink">|</span></div>`; const tw=ov.querySelector(".tw"); let i=0; const iv=setInterval(()=>{ tw.textContent=name.slice(0,++i); if(i>=name.length) clearInterval(iv); }, Math.max(45,1100/name.length)); opTimers.push(iv); end=2000; break; }
+    case 1: { ov.classList.add("clear"); ov.innerHTML=`<div style="position:absolute;left:0;right:0;top:0;height:50%;background:var(--a);display:flex;align-items:flex-end;justify-content:center;overflow:hidden"><div class="big" style="color:var(--b);transform:translateY(50%)">${esc(name)}</div></div><div style="position:absolute;left:0;right:0;bottom:0;height:50%;background:var(--a);display:flex;align-items:flex-start;justify-content:center;overflow:hidden"><div class="big" style="color:var(--b);transform:translateY(-50%)">${esc(name)}</div></div>`; const [t,b]=ov.children; later(()=>{ anim(t,[{transform:"translateY(0)"},{transform:"translateY(-101%)"}],{duration:700}); anim(b,[{transform:"translateY(0)"},{transform:"translateY(101%)"}],{duration:700}); },800); end=1600; break; }
+    case 2: { ov.innerHTML=`<div class="big" style="font-size:clamp(3rem,10vw,5rem);color:var(--a)">0</div>`; const c=ov.firstChild; let v=0; const iv=setInterval(()=>{ v=Math.min(100,v+4); c.textContent=v; if(v>=100) clearInterval(iv); },40); opTimers.push(iv); later(()=>anim(ov,[{transform:"translateY(0)"},{transform:"translateY(-100%)"}],{duration:600}),1250); end=1900; break; }
+    case 3: { ov.innerHTML=`<div class="big" style="color:var(--a);border:5px solid var(--a);padding:6px 16px;border-radius:8px">${esc(name)}</div>`; const s=ov.firstChild; anim(s,[{transform:"scale(3) rotate(-14deg)",opacity:0},{transform:"scale(.94) rotate(-6deg)",opacity:1,offset:.7},{transform:"scale(1) rotate(-6deg)",opacity:1}],{duration:520,delay:250}); later(()=>anim(ov,[{transform:"translate(0,0)"},{transform:"translate(-4px,3px)"},{transform:"translate(3px,-2px)"},{transform:"translate(0,0)"}],{duration:200,fill:"none"}),720); end=1800; break; }
+    case 4: { ov.innerHTML=`<div class="big" style="overflow:hidden;padding:4px">${[...name].map(c=>`<span style="display:inline-block;white-space:pre">${esc(c)}</span>`).join("")}</div>`; [...ov.firstChild.children].forEach((s,i)=>anim(s,[{transform:"translateY(110%)",opacity:0},{transform:"translateY(0)",opacity:1}],{duration:500,delay:150+i*70})); end=1300+name.length*70; break; }
+    case 5: { ov.classList.add("clear"); ov.innerHTML=`<div style="position:absolute;left:50%;top:50%;width:1000px;height:1000px;margin:-500px 0 0 -500px;border-radius:50%;background:var(--a)"></div><div class="big" style="position:relative;color:var(--b);opacity:0">${esc(name)}</div>`; anim(ov.children[0],[{transform:"scale(0)"},{transform:"scale(1)"}],{duration:900}); anim(ov.children[1],[{opacity:0},{opacity:1}],{duration:400,delay:600}); end=2000; break; }
+    case 6: { ov.innerHTML=`<div style="display:flex;gap:10px">${words.map(w=>`<div style="width:92px;height:128px;border-radius:10px;background:var(--a);color:var(--b);display:grid;place-items:center;font-size:15px;padding:6px;box-shadow:0 6px 14px rgba(0,0,0,.25)">${esc(w)}</div>`).join("")}</div><div class="big" style="position:absolute;opacity:0">${esc(name)}</div>`; [...ov.firstChild.children].forEach((c,i)=>anim(c,[{transform:"translateY(260px) rotate(25deg)",opacity:0},{transform:`translateY(0) rotate(${(i-1)*6}deg)`,opacity:1}],{duration:450,delay:i*180})); later(()=>{ anim(ov.firstChild,[{opacity:1,transform:"rotateY(0)"},{opacity:0,transform:"rotateY(90deg)"}],{duration:350}); anim(ov.children[1],[{opacity:0},{opacity:1}],{duration:350,delay:250}); },1250); end=2400; break; }
+    case 7: { ov.innerHTML=`<div class="big" style="color:var(--a)"></div>`; const b=ov.firstChild; [...words,name].forEach((w,i)=>later(()=>{ b.textContent=w; b.style.color=i===3?"var(--i)":"var(--a)"; anim(b,[{transform:"scale(1.25)",opacity:.2},{transform:"scale(1)",opacity:1}],{duration:220}); },i*380)); end=2200; break; }
+    case 8: { const ini=initialsOf(name); ov.innerHTML=`<svg viewBox="0 0 300 160" style="width:80%;max-width:360px"><text x="150" y="122" text-anchor="middle" style="font-family:var(--fd);font-size:130px;fill:transparent;stroke:var(--a);stroke-width:2.5;stroke-dasharray:900;stroke-dashoffset:900">${esc(ini)}</text></svg>`; const t=ov.querySelector("text"); anim(t,[{strokeDashoffset:900},{strokeDashoffset:0}],{duration:1300,easing:"ease-in-out"}); later(()=>anim(t,[{fill:"transparent"},{fill:"var(--a)"}],{duration:400}),1250); end=2100; break; }
+    case 9: { ov.innerHTML=`<div class="big">${esc(name)}</div>`; anim(ov.firstChild,[{transform:"scale(.05)",opacity:0},{transform:"scale(1)",opacity:1}],{duration:950,delay:150}); end=1700; break; }
+    case 10: { ov.innerHTML=`<pre style="text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:13px;margin:0;width:100%;max-width:360px"></pre>`; const p=ov.firstChild; const lines=["> booting portfolio.exe ...",`> loading ${name} ...`,"> projects found ... OK","> ready."]; lines.forEach((t,i)=>later(()=>{ p.textContent+= t+"\n"; },i*360)); end=1900; break; }
+    case 11: { ov.classList.add("clear"); ov.innerHTML=`<div style="position:absolute;top:0;bottom:0;left:0;width:50%;background:var(--a);display:flex;justify-content:flex-end;align-items:center;overflow:hidden"><div class="big" style="color:var(--b);transform:translateX(50%);white-space:nowrap">${esc(name)}</div></div><div style="position:absolute;top:0;bottom:0;right:0;width:50%;background:var(--a);display:flex;align-items:center;overflow:hidden"><div class="big" style="color:var(--b);transform:translateX(-50%);white-space:nowrap">${esc(name)}</div></div>`; const [l,r]=ov.children; later(()=>{ anim(l,[{transform:"translateX(0)"},{transform:"translateX(-101%)"}],{duration:800}); anim(r,[{transform:"translateX(0)"},{transform:"translateX(101%)"}],{duration:800}); },700); end=1600; break; }
+  }
+  later(()=>ov.classList.add("out"), end);
+  later(clearOp, end+500);
+}
+
+/* ============ Preview & brief ============ */
+function applyPreview(){
+  const W=WORLDS[S.dna.w];
+  W.f.forEach(loadFont);
+  clearOp();
+  $("#stage").innerHTML = mockHTML(S.dna.w, S.dna.p, previewName(), previewLine());
+  $("#stageLabel").textContent = EMOJI[S.dna.w]+" "+W.n+", "+W.p[S.dna.p][0]+" palette";
+}
+function renderBrief(){
+  const W=WORLDS[S.dna.w], P=W.p[S.dna.p], O=OPENINGS[S.dna.o], G=SIGNATURES[S.dna.s], V=VOICES[S.dna.v];
+  $("#brief").innerHTML = `<h3>${EMOJI[S.dna.w]} ${esc(W.n)}</h3><p class="small muted" style="margin:.3rem 0 .8rem">${esc(W.v)}</p>
+   <div class="row"><div class="ic">🎨</div><div><b>${esc(P[0])}</b><div class="palette-strip">${P.slice(1).map(c=>`<i style="background:${c}" title="${c}"></i>`).join("")}</div><span>${esc(W.f[0])} for headings, ${esc(W.f[1])} for text</span></div></div>
+   <div class="row"><div class="ic">▶️</div><div><b>Opening: ${esc(O[0])}</b><span>${esc(O[1])}</span></div></div>
+   <div class="row"><div class="ic">${SIG_ICON[S.dna.s]}</div><div><b>Signature: ${esc(G[0])}</b><span>${esc(G[1])}</span></div></div>
+   <div class="row"><div class="ic">🗣️</div><div><b>Voice: ${esc(V[0])}</b><blockquote>${esc(VOICE_SAMPLE[S.dna.v](previewName()))}</blockquote></div></div>`;
+}
+function buildGallery(){
+  const g=$("#gGrid"); if(!g) return;
+  g.innerHTML = WORLDS.map((W,i)=>`<button type="button" class="g-card${i===S.dna.w?" sel":""}" data-w="${i}"><div class="thumb">${mockHTML(i,0,previewName(),W.v)}</div><b>${EMOJI[i]} ${esc(W.n)}${W.hot?'<em class="hot">NEW</em>':""}</b><span>${esc(W.v)}</span></button>`).join("");
+  g.querySelectorAll(".g-card").forEach(b=>b.onclick=()=>{ S.dna.w=+b.dataset.w; S.dna.p=0; save(); renderAll(); $$(".g-card").forEach(x=>x.classList.toggle("sel",x===b)); $("#previewWrap").scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"}); toast("World chosen: "+WORLDS[S.dna.w].n); });
+}
+
+/* ============ Prompts ============ */
+function siteUrl(){ let u=(S.me.url||"").trim(); if(!u) return "https://YOUR-NAME.vercel.app"; if(!/^https?:\/\//.test(u)) u="https://"+u; return u.replace(/\/$/,""); }
+function displayName(){ return (S.me.callme||S.me.name||"").trim(); }
+function megaPrompt(){
+  const me=S.me, W=WORLDS[S.dna.w], P=W.p[S.dna.p], O=OPENINGS[S.dna.o], G=SIGNATURES[S.dna.s], V=VOICES[S.dna.v];
+  const has = k => (me[k]||"").trim().length>0;
+  const filled = ["name","oneliner","skills","projects","experience","achieve"].some(has);
+  const L=[];
+  L.push("You are a senior web designer and front-end developer. Build my personal portfolio website.");
+  L.push("");
+  L.push("## ABOUT ME");
+  if(filled){
+    const row=(label,k)=>{ if(has(k)) L.push(`- ${label}: ${me[k].trim()}`); };
+    row("Full name","name"); row("Call me","callme"); row("Studying","course"); row("College","college");
+    row("What I do, in one line","oneliner"); row("Three words friends use for me","words"); row("Looking for","looking");
+    row("Skills (* = strongest)","skills");
+    if(has("projects")) L.push("- Projects:\n"+me.projects.trim().split(/\n+/).map(x=>"  - "+x.trim()).join("\n"));
+    if(has("experience")) L.push("- Internships, roles, clubs:\n"+me.experience.trim().split(/\n+/).map(x=>"  - "+x.trim()).join("\n"));
+    if(has("achieve")) L.push("- Achievements and certifications:\n"+me.achieve.trim().split(/\n+/).map(x=>"  - "+x.trim()).join("\n"));
+    row("Beyond code","beyond"); row("Email","email"); row("LinkedIn","linkedin"); row("GitHub","github");
+    if(me.photo) L.push("- Photo: I will upload a file named photo.jpg next to index.html.");
+  } else {
+    L.push("I have not told you about myself yet. BEFORE building anything, ask me ALL of these in ONE message, then wait for my single reply:");
+    L.push("1. Full name and what the site should call me  2. Degree, department, year and college  3. One line about what I build or love doing  4. Three words my friends use for me  5. Skills (I'll mark my strongest with *)  6. Projects: name, what it does, tools, link  7. Internships, roles, clubs  8. Achievements and certifications  9. Hobbies and interests beyond code  10. What I'm looking for next  11. Email, LinkedIn and GitHub links  12. Whether I have a photo (photo.jpg)");
+  }
+  L.push("");
+  L.push("## MY PORTFOLIO DNA (follow it exactly)");
+  L.push(`WORLD: ${W.n}. ${W.v}`);
+  L.push(`How my sections live inside this world: ${W.map}`);
+  L.push(`Visual details: ${W.look}`);
+  L.push(`PALETTE "${P[0]}": page background ${P[1]}, surfaces ${P[2]}, text ${P[3]}, main accent ${P[4]}, second accent ${P[5]}. Use only these colours plus tints and shades of them. Every text and background pair must pass WCAG AA contrast; adjust a shade if it doesn't.`);
+  L.push(`FONTS (Google Fonts, with sensible fallbacks): headings "${W.f[0]}", body text "${W.f[1]}".`);
+  L.push(`OPENING: ${O[0]}. ${O[1]} It must finish within 2.5 seconds, have a visible Skip button, never trap the page if JavaScript fails, and be skipped entirely when the visitor prefers reduced motion.`);
+  L.push(`SIGNATURE MOVE: ${G[0]}. ${G[1]}`);
+  L.push(`VOICE: ${V[0]}. ${V[1]} Write all the text on the site in this voice, using only my facts.`);
+  L.push("");
+  L.push("## SECTIONS, IN THIS ORDER");
+  L.push("1. Opening  2. Hero: my name, my one-liner, and two buttons (see my work, say hi)  3. About  4. Skills, grouped by area  5. Projects: for each, the problem, what I built, the tools, and links  6. Journey: education, internships, achievements as a timeline  7. Beyond code  8. Contact: email (mailto), LinkedIn, GitHub  9. Footer with my name and the year.");
+  L.push("Every section must clearly belong to my World. Someone should recognise the World within one second of landing.");
+  L.push("");
+  L.push("## QUALITY RULES");
+  L.push("- Honesty: use ONLY the facts I gave you. Never invent projects, companies, numbers, awards, testimonials or links. If something is missing, leave it out. No placeholder text: no lorem ipsum, no 'John Doe', no 'Project One'.");
+  L.push("- No skill percentage bars, star ratings or made-up statistics.");
+  L.push("- Avoid the generic AI look: no purple-blue gradients, no glassmorphism, no glowing blobs, no emoji used as icons, no 'passionate developer' cliches.");
+  L.push("- Mobile first: perfect at 360px wide, then tablet and desktop. Tap targets at least 44px. No sideways scrolling.");
+  L.push("- Accessible: semantic HTML, alt text, visible keyboard focus, works with keyboard only.");
+  L.push("- Fast and simple: plain HTML, CSS and JavaScript. No frameworks or libraries; Google Fonts is the only external file.");
+  if(me.photo) L.push("- Photo: use <img src=\"photo.jpg\"> with good alt text, and a designed monogram of my initials as a fallback if the photo fails to load.");
+  L.push(`- Include a proper <title>, meta description and theme-color. My site will live at ${siteUrl()}.`);
+  L.push("");
+  L.push("## OUTPUT");
+  L.push("Give me ONE complete file named index.html with all CSS and JavaScript inside it, as a downloadable file. Write the complete code with nothing left out. After the file, tell me in three short bullet points what you built, and suggest two improvements I could ask for next.");
+  return L.join("\n");
+}
+const REFINE = [
+ ["Fix something on mobile","[Attach a screenshot] On my phone, ___ looks wrong: ___. Fix only that. Don't change anything else. Give me the complete updated index.html as a file."],
+ ["Make it unmistakably mine","Read every sentence on my site. Rewrite any sentence that could appear on someone else's portfolio, using only my real facts and my chosen voice. Don't change the design. Give me the complete updated index.html as a file."],
+ ["Push the World further","My site doesn't feel enough like my World yet. Add three more details that make the World obvious (objects, textures, small interactions), without hurting readability or speed. Give me the complete updated index.html as a file."],
+ ["Three changes in one go","Please make these changes:\n1. ___\n2. ___\n3. ___\nDon't change anything else. Give me the complete updated index.html as a file."],
+ ["Add a project properly","Add this project to my Projects section, written as problem, what I built, tools, and what I learned:\nName: ___\nWhat it does: ___\nTools: ___\nLink: ___\nGive me the complete updated index.html as a file."],
+ ["Continue in a new chat","[Attach your index.html] This is my portfolio website. Keep its design exactly as it is. Next I want: ___. Give me the complete updated index.html as a file."]
+];
+function foundPrompts(){
+  const u=siteUrl(), n=displayName()||"MY NAME";
+  return [
+   ["Look good when shared, and on Google",`Update my index.html <head> for search and sharing. My site is ${u}.\n- A <title> in the form "${n} | what I do".\n- A meta description of about 150 characters, written for a recruiter.\n- Open Graph and Twitter card tags (title, description, url, image = ${u}/og.png).\n- A canonical link.\n- JSON-LD "Person" structured data with my name, job title, and sameAs links to my LinkedIn and GitHub.\n- An inline SVG favicon of my initials in my palette.\nDon't change anything visible. Give me the complete updated index.html as a file.`],
+   ["Make the share picture (og.png)",`Create a 1200 x 630 pixel social preview image for my portfolio as a standalone HTML file I can screenshot: my name, my one-liner, and my World's style and palette. Then I'll screenshot it at exactly 1200 x 630, save it as og.png, and upload it to GitHub next to index.html.`],
+   ["Add analytics",`Add Vercel Web Analytics to my plain HTML site. Put exactly these two lines just before </body>:\n<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };<\/script>\n<script defer src="/_vercel/insights/script.js"><\/script>\nDon't change anything else. Give me the complete updated index.html as a file.`],
+   ["Write my LinkedIn launch post",`Write a LinkedIn post announcing my new portfolio at ${u}.\n- Lines 1 and 2: a hook that makes people tap "see more".\n- Why I built it and what's special about it (my World and signature move).\n- What I learned, honestly, including that I used AI as a teammate.\n- One line thanking the seminar "Be Seen. Be Found. Be Felt." by Bettina Anne Sam at ${CONFIG.collegeShort}, and tag her.\n- The link, then 3 to 5 relevant hashtags.\nUnder 1,300 characters. My voice, no cliches, no made-up claims. Also give me a LinkedIn headline in the form: what I study | what I'm learning | what I build.`]
+  ];
+}
+function feltPrompts(){
+  const W=WORLDS[S.dna.w], P=W.p[S.dna.p];
+  return [
+   ["Build my 3D room (xr.html)",`Create a second file called xr.html: a small immersive WebXR scene for my portfolio, using A-Frame 1.6.0 from https://aframe.io/releases/1.6.0/aframe.min.js.\n- Style it as my World "${W.n}" with my palette (${P.slice(1).join(", ")}).\n- Inside: my name as 3D text, and 3 to 5 floating objects that stand for my projects and skills, each with a short label.\n- A sky and floor in my palette and gentle ambient animation.\n- It must work on a laptop (drag to look), a phone (move the phone to look) and a VR headset browser (the Enter VR button).\n- Comfortable: never move the camera by itself. Keep it light: no external models or images.\n- A clear "Back to portfolio" link to index.html.\nGive me xr.html as a downloadable file. Then give me the one line of HTML to add a "Step inside" button to my index.html.`],
+   ["Upload and test",`1. Upload xr.html to your GitHub repo next to index.html, and commit.\n2. Add the "Step inside" button to index.html (or ask Claude for the full updated file) and upload that too.\n3. Open ${siteUrl()}/xr.html on your phone and turn around.\n4. If the presenter has a headset free, ask to try yours in VR.`]
+  ];
+}
+function renderPromptCards(sel, arr){
+  const box=$(sel); box.innerHTML="";
+  arr.forEach(([t,p])=>{
+    const d=document.createElement("div"); d.className="mp";
+    d.innerHTML=`<h3>${esc(t)}</h3><pre>${esc(p)}</pre><div><button type="button" class="btn small">Copy</button></div>`;
+    d.querySelector("button").onclick=()=>copyText(p,"Copied: "+t);
+    box.appendChild(d);
+  });
+}
+
+/* ============ Render ============ */
+function renderAll(){
+  REELS.forEach(r=>paintReel(r.key));
+  $("#dnaCode").textContent=dnaCode();
+  $("#combos").textContent=TOTAL.toLocaleString("en-IN")+" possible combinations";
+  applyPreview(); renderBrief();
+  $("#megaPrompt").textContent=megaPrompt();
+  renderPromptCards("#refinePrompts", REFINE);
+  renderPromptCards("#foundPrompts", foundPrompts());
+  renderPromptCards("#feltPrompts", feltPrompts());
+  renderRail();
+}
+const STEPS=[["s0","Accounts"],["s1","Me-Map"],["s2","DNA"],["s3","Prompt"],["s4","Refine"],["s5","Go live"],["s6","Be found"],["s7","Be felt"],["s8","Show off"]];
+const STEP_CHECKS={s0:["acc-claude","acc-github","acc-vercel"], s5:["gh-upload","vercel-live"]};
+function renderRail(){
+  const rail=$("#rail");
+  rail.innerHTML=STEPS.map(([id,l],i)=>{
+    const c=STEP_CHECKS[id]; const done=c && c.every(k=>S.checks[k]);
+    return `<a href="#${id}" class="${done?"done":""}">${i} ${l}</a>`;
+  }).join("");
+}
+
+/* ============ Tap-to-pick helpers (less typing) ============ */
+const CHIPS = {
+  skills:{star:true, hint:"Tap once to add. Tap again to mark it as one of your strongest (gold). A third tap removes it.",
+    opts:["Python","Java","C","C++","JavaScript","HTML & CSS","React","Node.js","SQL","MongoDB","Flutter","Android","Machine Learning","Data Analysis","Power BI","Excel","Figma","UI/UX design","Git & GitHub","AWS","Cybersecurity","IoT","Arduino","Blender","Video editing","Canva","Public speaking","Leadership","Content writing"]},
+  words:{max:3, opts:["curious","calm","creative","funny","hardworking","organised","kind","stubborn","bold","patient","detail-obsessed","energetic","thoughtful","chill","competitive","helpful"]},
+  looking:{single:true, opts:["A summer internship","A full-time role after graduation","Freelance projects","Higher studies","Hackathon teammates","Building and learning for now"]},
+  beyond:{opts:["Music","Cricket","Football","Gaming","Reading","Photography","Drawing","Dance","Cooking","Travel","Volunteering","Film-making","Fitness","Chess","Writing","Anime","Badminton"]}
+};
+const parseList = v => (v||"").split(",").map(x=>x.trim()).filter(Boolean);
+function setMe(k, v){ const el=$(`[data-me="${k}"]`); el.value=v; S.me[k]=v; save(); paintChips(k); renderAll(); }
+function paintChips(k){
+  const box=$("#chips-"+k); if(!box) return;
+  const items=parseList(S.me[k]);
+  box.querySelectorAll(".chip").forEach(b=>{
+    const o=b.dataset.opt, hit=items.find(x=>x.replace(/\*$/,"").toLowerCase()===o.toLowerCase());
+    b.classList.toggle("on", !!hit && !hit.endsWith("*")); b.classList.toggle("star", !!hit && hit.endsWith("*"));
+    b.setAttribute("aria-pressed", !!hit);
+    b.textContent = hit && hit.endsWith("*") ? o+" ★" : o;
+  });
+}
+function buildChips(){
+  Object.entries(CHIPS).forEach(([k,c])=>{
+    const label=$(`[data-me="${k}"]`).closest("label");
+    const wrap=document.createElement("div"); wrap.className="full";
+    wrap.innerHTML=(c.hint?`<p class="chip-hint">${esc(c.hint)}</p>`:"")+`<div class="chips" id="chips-${k}" role="group" aria-label="Quick picks">${c.opts.map(o=>`<button type="button" class="chip" data-opt="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+    label.classList.add("full");
+    label.after(wrap);
+    wrap.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{
+      const o=b.dataset.opt; let items=parseList(S.me[k]);
+      const idx=items.findIndex(x=>x.replace(/\*$/,"").toLowerCase()===o.toLowerCase());
+      if(c.single){ setMe(k, idx>-1 ? "" : o); return; }
+      if(idx===-1){ if(c.max && items.length>=c.max){ toast("Pick up to "+c.max+". Tap one to remove it first."); return; } items.push(o); }
+      else if(c.star && !items[idx].endsWith("*")) items[idx]=o+"*";
+      else items.splice(idx,1);
+      setMe(k, items.join(", "));
+    });
+    paintChips(k);
+  });
+  // Degree / department / year pickers write the "course" box
+  const courseLabel=$('[data-me="course"]').closest("label");
+  const sel=document.createElement("div"); sel.className="selects";
+  const mk=(id,arr,ph)=>`<select id="${id}" aria-label="${ph}"><option value="">${ph}</option>${arr.map(x=>`<option>${x}</option>`).join("")}</select>`;
+  sel.innerHTML = mk("cDeg",["B.E.","B.Tech","B.Sc","BCA","B.Com","BBA","B.A.","M.E.","M.Tech","M.Sc","MCA","MBA"],"Degree")
+    + mk("cDept",["CSE","IT","AI & DS","AI & ML","ECE","EEE","Mechanical","Civil","Biotech","Computer Science","Data Science","Commerce","Management"],"Department")
+    + mk("cYear",["1st year","2nd year","3rd year","4th year","Final year"],"Year");
+  courseLabel.after(sel);
+  const upd=()=>{ const d=$("#cDeg").value, p=$("#cDept").value, y=$("#cYear").value; const s=[ [d,p].filter(Boolean).join(" "), y ].filter(Boolean).join(", "); if(s) setMe("course", s); };
+  ["#cDeg","#cDept","#cYear"].forEach(s=>$(s).onchange=upd);
+  if(!S.me.college && CONFIG.college){ S.me.college=CONFIG.college; save(); }
+}
+
+/* ============ Wire up ============ */
+function init(){
+  $("#hostLine").textContent=`A masterclass by ${CONFIG.host} at ${CONFIG.college}.`;
+  $("#hostPf").href=CONFIG.hostPortfolio;
+  console.log("%cBe Seen. Be Found. Be Felt.%c\nDesigned and built by Bettina Anne Sam", "font:800 20px sans-serif;color:#2335e8", "font:14px sans-serif");
+  $("#footHost").innerHTML=`For the seminar at ${esc(CONFIG.college)}. Portfolio: <a href="${CONFIG.hostPortfolio}" target="_blank" rel="noopener">${CONFIG.hostPortfolio.replace(/^https?:\/\//,"").replace(/\/$/,"")}</a>.`;
+  buildChips();
+  // Me-Map
+  $$("[data-me]").forEach(el=>{
+    const k=el.dataset.me;
+    if(el.type==="checkbox"){ el.checked=!!S.me[k]; el.onchange=()=>{ S.me[k]=el.checked; save(); renderAll(); }; }
+    else { el.value=S.me[k]||""; el.oninput=()=>{ S.me[k]=el.value; save(); paintChips(k); applyPreview(); $("#megaPrompt").textContent=megaPrompt(); }; el.onchange=()=>renderAll(); }
+  });
+  $("#clearMe").onclick=()=>{ if(confirm("Clear all your Me-Map answers on this device?")){ S.me={}; save(); $$("[data-me]").forEach(el=>{ if(el.type==="checkbox") el.checked=false; else el.value=""; }); renderAll(); toast("Answers cleared"); } };
+  // checks
+  $$("[data-check]").forEach(el=>{ const k=el.dataset.check; el.checked=!!S.checks[k]; el.onchange=()=>{ S.checks[k]=el.checked; save(); renderRail(); if(el.checked) toast("Nice. Ticked off."); }; });
+  // machine
+  buildReels();
+  if(fresh){ S.dna={w:rnd(12),p:rnd(3),o:rnd(OPENINGS.length),s:rnd(SIGNATURES.length),v:rnd(VOICES.length)}; save(); }
+  $("#spinBtn").onclick=spin;
+  $("#playOp").onclick=playOpening;
+  $("#gallery").addEventListener("toggle",()=>{ if($("#gallery").open){ WORLDS.forEach(W=>W.f.forEach(loadFont)); buildGallery(); } });
+  $("#rollBtn").onclick=fromRoll;
+  $("#rollIn").addEventListener("keydown",e=>{ if(e.key==="Enter") fromRoll(); });
+  // prompt actions
+  $("#copyMega").onclick=()=>copyText(megaPrompt(),"Prompt copied. Paste it into a new Claude chat.");
+  $("#dlMega").onclick=()=>{ const b=new Blob([megaPrompt()],{type:"text/plain"}); const a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download="my-portfolio-prompt.txt"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); };
+  // demos
+  $("#demoList").innerHTML=CONFIG.demos.map(d=> d.url ? `<a href="${d.url}" target="_blank" rel="noopener"><span>${esc(d.name)}</span><span aria-hidden="true">Open</span></a>` : `<a aria-disabled="true"><span>${esc(d.name)}</span><span class="muted small">Link shared in the session</span></a>`).join("");
+  // showcase
+  $("#showcaseCard").innerHTML = `<h3>Submit your live link</h3><p class="small">${esc(CONFIG.showcaseNote)}</p>` + (CONFIG.showcaseUrl ? `<a class="btn pink" href="${CONFIG.showcaseUrl}" target="_blank" rel="noopener">Submit my link</a>` : "") + `<p class="small muted" style="margin-top:12px">Your link: <b>${esc(siteUrl())}</b></p>`;
+  // ?demo : sample student for slides and screenshots (does not touch saved answers)
+  if(new URLSearchParams(location.search).has("demo")){
+    S.me={name:"Kavya Suresh",callme:"Kavya",oneliner:"I build small web apps that fix campus problems",course:"B.Sc Computer Science, 3rd year",college:CONFIG.college,skills:"Python*, React, SQL, Figma",words:"curious, calm, creative"};
+    S.dna={w:0,p:0,o:5,s:6,v:0}; save=()=>{};
+    $$("[data-me]").forEach(el=>{ if(el.type!=="checkbox") el.value=S.me[el.dataset.me]||""; });
+    Object.keys(CHIPS).forEach(paintChips);
+    $("#gallery").open=true; WORLDS.forEach(W=>W.f.forEach(loadFont)); buildGallery();
+  }
+  renderAll();
+  buildDeck();
+}
+
+/* ============ Offline booklet (print) ============ */
+function buildDeck(){
+  const w = WORLDS.map((W,i)=>`<div class="deck-world"><h4>W${pad(i)} ${esc(W.n)}</h4><p><i>${esc(W.v)}</i></p><p><b>Sections:</b> ${esc(W.map)}</p><p><b>Look:</b> ${esc(W.look)}</p><p><b>Fonts:</b> ${esc(W.f[0])} + ${esc(W.f[1])}</p><div class="deck-sw">${W.p.map((P,j)=>`<span><b>P${j+1} ${esc(P[0])}:</b> ${P.slice(1).map(c=>`<i style="background:${c}"></i>${c}`).join(" ")}</span>`).join("")}</div></div>`).join("");
+  const rollTbl = `<table class="tbl"><tr><th>Last two digits of roll number</th><th>World</th></tr>${WORLDS.map((W,i)=>{ const nums=[]; for(let d=0; d<100; d++) if(d%WORLDS.length===i) nums.push(String(d).padStart(2,"0")); return `<tr><td>${nums.join(", ")}</td><td>W${pad(i)} ${esc(W.n)}</td></tr>`; }).join("")}</table>`;
+  const list=(title,arr,pre)=>`<h3 style="margin-top:14px">${title}</h3><table class="tbl">${arr.map((x,i)=>`<tr><td>${pre}${pad(i)}</td><td><b>${esc(x[0])}</b>: ${esc(x[1])}</td></tr>`).join("")}</table>`;
+  $("#blankPrompt").textContent = [
+   "You are a senior web designer and front-end developer. Build my personal portfolio website.","",
+   "## ABOUT ME","- Full name: ____  - Call me: ____  - Studying: ____  - College: ____",
+   "- What I do, in one line: ____","- Three words friends use for me: ____","- Looking for: ____",
+   "- Skills (* = strongest): ____","- Projects (name, what it does, tools, link): ____",
+   "- Internships, roles, clubs: ____","- Achievements and certifications: ____","- Beyond code: ____",
+   "- Email / LinkedIn / GitHub: ____","",
+   "## MY PORTFOLIO DNA (follow it exactly)",
+   "WORLD: [World name + its one-line vibe, from the catalogue]",
+   "How my sections live inside this world: [copy the World's 'Sections' line]",
+   "Visual details: [copy the World's 'Look' line]",
+   "PALETTE [name]: page background #____, surfaces #____, text #____, main accent #____, second accent #____. Use only these colours plus tints and shades. Every text and background pair must pass WCAG AA contrast.",
+   "FONTS (Google Fonts): headings [font 1], body text [font 2].",
+   "OPENING: [name + description]. It must finish within 2.5 seconds, have a Skip button, and be skipped when the visitor prefers reduced motion.",
+   "SIGNATURE MOVE: [name + description]","VOICE: [name + description]. Write all text in this voice, using only my facts.","",
+   "## SECTIONS, IN THIS ORDER","1. Opening 2. Hero (name, one-liner, see my work / say hi) 3. About 4. Skills 5. Projects (problem, what I built, tools, links) 6. Journey 7. Beyond code 8. Contact 9. Footer.","",
+   "## QUALITY RULES","- Use ONLY my facts. Never invent projects, companies, numbers, awards or links. No placeholder text.","- No skill bars, star ratings or made-up statistics.","- No purple-blue gradients, glassmorphism, glowing blobs or emoji icons.","- Mobile first (perfect at 360px), accessible, plain HTML/CSS/JS, Google Fonts only.","",
+   "## OUTPUT","ONE complete index.html file with all CSS and JS inside, as a downloadable file. Then three bullets on what you built and two improvement ideas."
+  ].join("\n");
+  $("#deckBody").innerHTML = w + `<div class="pagebreak"></div><h3>Roll number lookup</h3>` + rollTbl
+    + list("Openings",OPENINGS,"O") + list("Signature moves",SIGNATURES,"S") + list("Voices",VOICES,"V");
+}
+init();
+</script>
+</body>
+</html>
