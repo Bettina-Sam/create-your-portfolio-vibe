@@ -1340,7 +1340,7 @@ function init(){
   $("#showcaseCard").innerHTML = `<h3>Submit your live link</h3><p class="small">${esc(CONFIG.showcaseNote)}</p>` + (CONFIG.showcaseUrl ? `<a class="btn pink" href="${CONFIG.showcaseUrl}" target="_blank" rel="noopener">Submit my link</a>` : "") + `<p class="small muted" style="margin-top:12px">Your link: <b>${esc(siteUrl())}</b></p>`;
   // ?demo : sample student for slides and screenshots (does not touch saved answers)
   if(new URLSearchParams(location.search).has("demo")){
-    S.me={name:"Kavya Suresh",callme:"Kavya",oneliner:"I build small web apps that fix campus problems",course:"B.Sc Computer Science, 3rd year",college:CONFIG.college,skills:"Python*, React, SQL, Figma",words:"curious, calm, creative"};
+    S.me={name:"Bettina Anne Sam",callme:"Betty",oneliner:"I build web apps, ML platforms and the occasional gloriously silly idea",course:"B.Tech Information Technology, final year",college:"Francis Xavier Engineering College",skills:"Python*, React, Machine learning, Figma",words:"curious, calm, creative"};
     S.dna={w:0,p:0,o:5,s:6,v:0}; save=()=>{};
     $$("[data-me]").forEach(el=>{ if(el.type!=="checkbox") el.value=S.me[el.dataset.me]||""; });
     Object.keys(CHIPS).forEach(paintChips);
