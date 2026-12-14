@@ -652,8 +652,8 @@ const CONFIG = {
   college: "St. Xavier's College (Autonomous), Palayamkottai, Tirunelveli",
   collegeShort: "St. Xavier's College, Palayamkottai",
   hostPortfolio: "https://bettina-portfolio.netlify.app/",
-  showcaseUrl: "",          // e.g. a Google Form link for submitting live links
-  showcaseNote: "Paste your live link in the class WhatsApp group.",
+  showcaseUrl: "https://forms.gle/D8cGXHVnXektxjPP8",          // e.g. a Google Form link for submitting live links
+  showcaseNote: "Tap below to share your link and tell me how today went. Not live yet? Fill it in anyway.",
   demos: [                  // immersive demos for step 7
     { name: "Hope of Life: 17 Seeds", url: "" },
     { name: "The Birth of Hope", url: "" },
@@ -1335,7 +1335,7 @@ function init(){
   $("#copyMega").onclick=()=>copyText(megaPrompt(),"Prompt copied. Paste it into a new Claude chat.");
   $("#dlMega").onclick=()=>{ const b=new Blob([megaPrompt()],{type:"text/plain"}); const a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download="my-portfolio-prompt.txt"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); };
   // demos
-  $("#demoList").innerHTML=CONFIG.demos.map(d=> d.url ? `<a href="${d.url}" target="_blank" rel="noopener"><span>${esc(d.name)}</span><span aria-hidden="true">Open</span></a>` : `<a aria-disabled="true"><span>${esc(d.name)}</span><span class="muted small">Link shared in the session</span></a>`).join("");
+  $("#demoList").innerHTML=CONFIG.demos.map(d=> d.url ? `<a href="${d.url}" target="_blank" rel="noopener"><span>${esc(d.name)}</span><span aria-hidden="true">Open</span></a>` : `<a aria-disabled="true"><span>${esc(d.name)}</span><span class="muted small">Shown on the big screen</span></a>`).join("");
   // showcase
   $("#showcaseCard").innerHTML = `<h3>Submit your live link</h3><p class="small">${esc(CONFIG.showcaseNote)}</p>` + (CONFIG.showcaseUrl ? `<a class="btn pink" href="${CONFIG.showcaseUrl}" target="_blank" rel="noopener">Submit my link</a>` : "") + `<p class="small muted" style="margin-top:12px">Your link: <b>${esc(siteUrl())}</b></p>`;
   // ?demo : sample student for slides and screenshots (does not touch saved answers)
