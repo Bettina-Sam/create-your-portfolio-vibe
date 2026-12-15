@@ -281,6 +281,13 @@ input:focus,textarea:focus{border-color:var(--seen); outline:none; box-shadow:0 
 @media (prefers-reduced-motion: reduce){.peek{transition:none}.peek.flash{animation:none}}
 .toast{position:fixed; left:50%; bottom:22px; transform:translate(-50%,140%); background:var(--ink); color:#fff; padding:12px 20px; border-radius:99px; font-weight:700; z-index:90; transition:transform .25s ease; max-width:90vw; text-align:center}
 .toast.show{transform:translate(-50%,0)}
+.xr-ideas{display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:10px; margin-top:12px}
+.xr-idea{font:inherit; text-align:left; display:flex; flex-direction:column; gap:3px; padding:12px 14px; border-radius:14px; border:1.5px solid var(--line); background:#fff; color:var(--ink); cursor:pointer}
+.xr-idea:hover{border-color:var(--ink)}
+.xr-idea .xe{font-size:1.5rem; line-height:1}
+.xr-idea b{font-size:.98rem}
+.xr-idea span:last-child{font-size:.82rem; color:var(--ink-2)}
+.xr-idea.on{border-color:var(--felt); box-shadow:0 0 0 3px color-mix(in srgb, var(--felt) 25%, transparent)}
 .demo-list{display:grid; gap:10px}
 .demo-list a{display:flex; justify-content:space-between; gap:10px; padding:14px 16px; border-radius:12px; background:var(--ice); text-decoration:none; color:var(--ink); font-weight:650}
 .foot{padding:60px 0 80px; color:var(--ink-2); font-size:.92rem}
@@ -598,7 +605,28 @@ input:focus,textarea:focus{border-color:var(--seen); outline:none; box-shadow:0 
         </table>
       </div>
     </div>
-    <h3 style="margin-top:26px">Add a secret 3D room to your portfolio</h3>
+    <h3 style="margin-top:26px">Build something you can step inside</h3>
+    <p class="small" style="max-width:70ch">Pick any idea. It doesn't have to be about your portfolio. Every prompt carries the same tech rules, so the scene works in Claude's preview, on your Vercel link and in a Meta Quest headset.</p>
+    <div class="xr-ideas" id="xrIdeas"></div>
+    <div class="cols two" style="margin-top:16px">
+      <div class="mp">
+        <h3 id="xrTitle"></h3>
+        <pre id="xrPrompt"></pre>
+        <div class="btn-row" style="align-items:center"><button type="button" class="btn small" id="xrCopy">Copy prompt</button><label class="small" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="xrMine"> Use my World's colours</label></div>
+      </div>
+      <div class="card">
+        <h3>Deploy it and step inside</h3>
+        <ol class="how">
+          <li>Paste the prompt into Claude. Check the preview: drag to look around, click things.</li>
+          <li>Download the file. Its name must be exactly <code>xr.html</code>.</li>
+          <li>Upload it to your GitHub repo next to <code>index.html</code> and commit. Vercel updates in about 30 seconds.</li>
+          <li>Open <code><span class="siteAddr"></span>/xr.html</code>. On a phone, move the phone to look around.</li>
+          <li><b>Meta Quest (free):</b> open the built-in Meta Quest Browser, type the link, press <b>Enter VR</b>, and click with the trigger.</li>
+        </ol>
+        <div class="tip">Made more than one? Rename the extra files (<code>xr-dj.html</code>, <code>xr-lanterns.html</code>) and open each by its own name. No headset? Install the free <b>Immersive Web Emulator</b> extension in Chrome to try VR mode on your laptop.</div>
+      </div>
+    </div>
+    <h3 style="margin-top:22px">Stuck or want more?</h3>
     <div class="mini-prompts" id="feltPrompts"></div>
   </div>
 </section>
@@ -1229,11 +1257,59 @@ function foundPrompts(){
    ["Write my LinkedIn launch post",`Write a LinkedIn post announcing my new portfolio at ${u}.\n- Lines 1 and 2: a hook that makes people tap "see more".\n- Why I built it and what's special about it (my World and signature move).\n- What I learned, honestly, including that I used AI as a teammate.\n- One line thanking the seminar "Be Seen. Be Found. Be Felt." by Bettina Anne Sam at ${CONFIG.collegeShort}, and tag her.\n- The link, then 3 to 5 relevant hashtags.\nUnder 1,300 characters. My voice, no cliches, no made-up claims. Also give me a LinkedIn headline in the form: what I study | what I'm learning | what I build.`]
   ];
 }
+const XR_RULES = `TECH RULES (follow every one exactly, so it works in your preview, on Vercel and in a Meta Quest browser):
+- Exactly ONE file, named exactly xr.html. All HTML, CSS and JavaScript inside it.
+- Load A-Frame with exactly this tag inside <head>, as a normal script (no async, no defer, no type="module"):
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aframe/1.7.0/aframe.min.js"><\/script>
+- Put every AFRAME.registerComponent in a <script> inside <head>, right after that tag and before <a-scene>.
+- No other external files of any kind: no 3D models, images, audio files, fonts or other libraries. Build everything from A-Frame primitives (box, sphere, cylinder, cone, torus, ring, plane) and code.
+- Do NOT use <a-text> or the text component (they download a font and break). For any words in 3D, write a small component that draws the text onto a <canvas> and uses it as the material of a plane.
+- Sound is optional: if you add it, make it with the Web Audio API and start it only after the first click or trigger press.
+- Controls that work everywhere: a camera rig at 0 0 0 with the camera at height 1.6; a cursor with rayOrigin: mouse for laptop clicks and phone taps; <a-entity laser-controls="hand: left"> and <a-entity laser-controls="hand: right"> for Quest controllers. Give everything clickable the class "clickable" and set raycaster objects: .clickable. Use the click event for all interactions.
+- Comfort: the camera never moves or spins by itself. No flashing lights. Keep things 1 to 8 metres away.
+- Fast on a Quest: fewer than 200 entities, low-poly shapes, no shadows, no post-processing. It must stay smooth.
+- Keep A-Frame's own Enter VR button. Add a small HTML overlay at the top left: the scene's name, one line on how to play, and a "Back" link to index.html.
+- Laptop: drag to look around and WASD to walk are fine (A-Frame defaults).
+After the file, give me: 3 short lines on how to play, and the one line of HTML that adds a "Step inside" button to my index.html.`;
+
+const XR_IDEAS = [
+ ["☄️","Meteor defence","Meteors fly at you from every side. Blast them.",`Meteor defence. I stand on a small metal platform in deep space with stars all around. Glowing meteors fly slowly toward me from random directions. When I click or point and pull the trigger on one, it bursts into small pieces that fade out, with a boom sound. Show the score and a 60-second timer on a floating panel in front of me. When time is up, show "Final score" and a big "Play again" button.`],
+ ["🎧","Be the DJ","A ring of glowing pads. Tap them and drop the beat.",`Be the DJ. I stand in the middle of a dark club. Around me is a ring of 8 big glowing pads at waist height. Each pad plays a different sound made with Web Audio (kick, snare, clap, hi-hat and four bass notes) and flashes when hit. The floor and some light beams in the ceiling pulse with every hit. Add a "Loop" pad that records 4 seconds of what I play and repeats it, and a "Clear" pad.`],
+ ["🪐","Pocket solar system","The planets orbit around you. Tap one to learn about it.",`Pocket solar system. The Sun glows in front of me and the 8 planets slowly orbit around me at chest height, each in the right colour, with Saturn's rings. When I tap a planet it flies closer and grows, and a card next to it shows its name and one surprising fact. Tap it again to send it back to its orbit. Stars all around.`],
+ ["🏮","Lantern night","A lake at night. Every tap releases a glowing lantern.",`Lantern night. I stand on a wooden pier over a calm dark lake, under a sky full of stars and a big moon. Every time I click anywhere, a glowing paper lantern appears in front of me and slowly drifts up and away, swaying gently. Each lantern carries one random wish word on its side (Hope, Courage, Joy, Placement, Peace, Family...). Its light reflects as a soft glow on the water. Gentle wind sound.`],
+ ["🐜","Ant-sized","You're 1 cm tall on a giant study desk.",`Ant-sized. I am 1 centimetre tall, standing on a giant student's study desk. Around me tower a pencil as big as a tree, an eraser like a building, a giant coffee mug with steam, a phone with a glowing screen, sticky notes like walls and a ruler like a bridge. Tap any object to see a funny caption about it ("Exam season survivor", "The mug that has seen things"). A giant desk lamp lights the scene.`],
+ ["🔐","60-second escape room","Find the clues, open the door before time runs out.",`60-second escape room. I'm locked in a small old study room with a big door in front of me. Three clues are hidden: a glowing book on a shelf, a clock on the wall and a painting. Each clue shows a number when tapped. A keypad next to the door has buttons 0 to 9: entering the three numbers in the right order opens the door, which swings open to bright light and a "You escaped!" message. A 60-second countdown is on the wall, with a "Try again" button if time runs out.`],
+ ["🌧️","Monsoon terrace","A rooftop in the rain. Tap the clouds for thunder.",`Monsoon terrace. I'm standing on a rooftop terrace in a South Indian town at dusk, during the monsoon. Rain falls all around me (use simple falling streaks, kept light for speed), city lights glow in the distance, and there is a cup of hot chai with steam on the wall next to me. Soft rain sound. When I tap a cloud, lightning flashes in that part of the sky and thunder rumbles a moment later. Tapping the chai makes the steam swirl.`],
+ ["🏏","Stadium night","Floodlit stadium, you at the crease. Hit sixes.",`Stadium night. I'm at the batting crease of an empty cricket stadium at night, with floodlights, a green pitch, stumps behind me and stands all around. A ball comes toward me from the bowler's end every few seconds. If I click or pull the trigger while the ball is close, it flies off high into the stands with a crowd roar made with Web Audio. Count my sixes on a scoreboard. Missed balls hit the stumps with a clatter.`],
+ ["🦖","Dino encounter","A friendly low-poly dinosaur. Feed it, make it roar.",`Dino encounter. I'm in a prehistoric jungle clearing with giant ferns, a volcano smoking in the distance and a small waterfall. A friendly low-poly dinosaur made of simple shapes walks slowly around me in a circle, blinking. When I tap it, it stops, turns to me and roars (Web Audio). A pile of fruit sits next to me: tapping a fruit throws it to the dinosaur, which happily eats it and grows a little bigger each time.`],
+ ["🧬","Inside a cell","Shrink into a living cell. Tap the parts to learn.",`Inside a cell. I've shrunk down and I'm floating inside a living animal cell. Around me drift the nucleus, mitochondria, ribosomes, the Golgi body and the endoplasmic reticulum, each as glowing, slowly moving low-poly shapes in different colours. Tapping a part highlights it and shows a label card with its name and what it does in one simple line. A soft heartbeat-like ambient sound.`],
+ ["🪞","My portfolio, as a room","Your World, your name, your projects floating around you.",`My portfolio, as a room. A small room in the style of my portfolio, with my name big on the wall in front of me and 3 to 5 glowing objects floating around me, one for each of my projects and skills. Tapping an object shows a card with a short label. My name: ___. My projects: ___.`],
+ ["💥","My own crazy idea","Describe anything. The rules make it work.",`My idea: ___\n(Describe where I am, what I see around me, and what happens when I tap or point at things.)`]
+];
+let xrIdx = 0, xrMine = false;
+function xrPrompt(){
+  const [ , n, , idea] = XR_IDEAS[xrIdx];
+  const W = WORLDS[S.dna.w], P = W.p[S.dna.p];
+  const look = xrMine ? `\n\nUse my colours: ${P.slice(1).join(", ")}, in the mood of my World "${W.n}".` : "";
+  return `You are an expert WebXR developer. Build an immersive scene I can step inside on a laptop, a phone and a Meta Quest headset, using A-Frame.\n\nTHE SCENE\n${idea}${look}\n\nMake it look amazing: strong lighting with an ambient light and one or two coloured lights, a sky that fits the mood, and gentle movement so the world feels alive.\n\n${XR_RULES}`;
+}
+function renderXR(){
+  const box = $("#xrIdeas"); if (!box) return;
+  box.innerHTML = XR_IDEAS.map(([e,n,l],i)=>`<button type="button" class="xr-idea${i===xrIdx?" on":""}" data-i="${i}" aria-pressed="${i===xrIdx}"><span class="xe" aria-hidden="true">${e}</span><b>${esc(n)}</b><span>${esc(l)}</span></button>`).join("");
+  box.querySelectorAll(".xr-idea").forEach(b=>b.onclick=()=>{ xrIdx=+b.dataset.i; renderXR(); });
+  $("#xrTitle").textContent = XR_IDEAS[xrIdx][0]+"  "+XR_IDEAS[xrIdx][1];
+  $("#xrPrompt").textContent = xrPrompt();
+}
+function initXR(){
+  $("#xrCopy").onclick = ()=>copyText(xrPrompt(), "Copied: "+XR_IDEAS[xrIdx][1]);
+  $("#xrMine").onchange = e=>{ xrMine = e.target.checked; renderXR(); };
+}
 function feltPrompts(){
-  const W=WORLDS[S.dna.w], P=W.p[S.dna.p];
   return [
-   ["Build my 3D room (xr.html)",`Create a second file called xr.html: a small immersive WebXR scene for my portfolio, using A-Frame 1.6.0 from https://aframe.io/releases/1.6.0/aframe.min.js.\n- Style it as my World "${W.n}" with my palette (${P.slice(1).join(", ")}).\n- Inside: my name as 3D text, and 3 to 5 floating objects that stand for my projects and skills, each with a short label.\n- A sky and floor in my palette and gentle ambient animation.\n- It must work on a laptop (drag to look), a phone (move the phone to look) and a VR headset browser (the Enter VR button).\n- Comfortable: never move the camera by itself. Keep it light: no external models or images.\n- A clear "Back to portfolio" link to index.html.\nGive me xr.html as a downloadable file. Then give me the one line of HTML to add a "Step inside" button to my index.html.`],
-   ["Upload and test",`1. Upload xr.html to your GitHub repo next to index.html, and commit.\n2. Add the "Step inside" button to index.html (or ask Claude for the full updated file) and upload that too.\n3. Open ${siteUrl()}/xr.html on your phone and turn around.\n4. If the presenter has a headset free, ask to try yours in VR.`]
+   ["It shows an error",`[Paste the red error text here]\nMy xr.html shows this error: ___\nFix only that. Keep following the tech rules: A-Frame loaded in <head> from https://cdnjs.cloudflare.com/ajax/libs/aframe/1.7.0/aframe.min.js as a normal script, components registered right after it, no external files, no <a-text>. Give me the complete updated xr.html as a file.`],
+   ["Blank or black screen",`My xr.html opens but I see a blank or black screen. Please check: the A-Frame script tag is in <head> and loads from cdnjs, every component is registered before <a-scene>, the camera is at height 1.6, there are lights, and the objects are in front of the camera (negative z). Fix it and give me the complete updated xr.html as a file.`],
+   ["Make it even crazier",`My xr.html works. Now add ONE unforgettable surprise: something that happens after I've interacted a few times (a secret door, a giant creature, the sky changing, a hidden level). Keep every tech rule, keep it smooth on a Quest, and give me the complete updated xr.html as a file.`],
+   ["Add a Step inside button",`[Attach your index.html] Add a "Step inside" button to my portfolio that opens xr.html, styled to match my site. Don't change anything else. Give me the complete updated index.html as a file.`]
   ];
 }
 function renderPromptCards(sel, arr){
@@ -1257,6 +1333,7 @@ function renderAll(){
   renderPromptCards("#refinePrompts", REFINE);
   renderPromptCards("#foundPrompts", foundPrompts());
   renderPromptCards("#feltPrompts", feltPrompts());
+  renderXR();
   renderRail();
 }
 const STEPS=[["s0","Accounts"],["s1","Me-Map"],["s2","DNA"],["s3","Prompt"],["s4","Refine"],["s5","Go live"],["s6","Be found"],["s7","Be felt"],["s8","Show off"]];
@@ -1421,7 +1498,7 @@ function heroShowcase(){
 }
 init();
 heroShowcase();
-initPeek();
+initPeek(); initXR();
 </script>
 </body>
 </html>
